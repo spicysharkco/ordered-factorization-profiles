@@ -1,0 +1,1499 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{enumitem,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Collisions in Ordered-Factorization Profiles},pdfauthor={Spicy Shark},pdfsubject={Version 1.6; cubic lower bounds and near-cubic structure},pdfkeywords={MSC 2020: 11A25, 11B75, 11C08, 11Y35; ordered factorizations; exponent multisets; valuation matrices; cubic lower bounds; stopping sets; computer-assisted proofs}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Collisions in ordered-factorization profiles}
+\fancyhead[R]{\small v1.6}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{1.5pt}
+\emergencystretch=1.5em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{supplementary}[theorem]{Supplementary result}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{\textbf{Collisions in Ordered-Factorization Profiles}\\[4pt]
+\large Cubic lower bounds, finite collisions, and near-cubic structure}
+\author{Spicy Shark\\ \small Independent researcher}
+\date{December 17, 2026\quad |\quad Preprint v1.6}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $C(m)$ be the least common weight of distinct positive exponent multisets
+with equal lengths and equal first $m$ ordered-factorization counts. We give
+the signed cubic argument proving that any \emph{reduced} collision at depth
+$m$ has weight greater than $m^3/5$ for all sufficiently large $m$, and
+the bound $C(m)\le\exp(2m+O(\sqrt m))$. The lower argument confines
+a reduced collision of weight $O(m^3)$ to a quadratic-to-cubic
+window, linear length, and bounded integer multiplicities. The finite
+record is $4,11,39,121,790$ through depth five,
+$2251\le C(6)\le3509$, $5026\le C(7)\le20060$, and
+$5026\le C(8)\le163751$, with the depth-eight lower bound following by
+monotonicity. We describe exact certificates for the finite record and
+state sufficient routes to supercubic growth.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11A25; Secondary 11B75, 11C08, 11Y35.
+\par\noindent\textbf{Keywords.} Ordered factorizations; exponent multisets;
+valuation matrices; cubic lower bounds; stopping sets; computer-assisted proofs.
+
+\section{The record and the main results}\label{sec:record}
+Write $n=\prod_{i=1}^w p_i^{e_i}$ with distinct primes and positive exponents.
+Only the multiset $\lambda=(e_1,\ldots,e_w)$ is reconstructed. Its length is
+$w$, its weight is $S=\sum_i e_i$, and
+$P_\lambda(X)=\prod_i(X+e_i)$. Let $a_r(\lambda)$ count ordered
+factorizations into $r$ factors greater than one, and $d_k(\lambda)$ count
+ordered factorizations into $k$ positive factors, allowing ones. These are
+classical counts \cite{sprittulla,kalmar,chor}. For the ordinary divisor function
+$d_2$, Egger--Steiner \cite[Section~11]{eggersteiner} give a spectral
+interpretation and a Weierstrass product weighted by $d_2$; we ask the
+inverse question of how much of the exponent pattern finitely many such
+counts determine.
+
+The counts themselves are classical, and the complete sequence
+$(a_r)_{r\ge1}$ reconstructs the exponent multiset: the polynomial
+$\sum_{r\ge1}a_r(\lambda)\binom Xr=\prod_i\binom{X+e_i-1}{e_i}$ has
+root multiplicities at $0,-1,-2,\dots$ that recover the $e_i$. This paper introduces
+the finite-depth extremal invariant $C(m)$, measuring the least weight at
+which reconstruction from a prefix can fail under equal length and weight.
+To our knowledge, the eventual bound $C(m)>m^3/5$, obtained from the signed
+valuation estimate and the exact logarithmic test, is new. The fixed-cover
+and bounded-doubling results, together with the finite record, are also new
+to our knowledge. The signed cubic mechanism is the main step because it
+retains both signs and exponent weights in the valuation equations and then
+concentrates the exact logarithmic test at the least support point. No broader
+priority claim is intended.
+
+A depth-$m$ collision consists of two distinct patterns with equal $w$, equal
+$S$, and equal $a_1,\ldots,a_m$; $C(m)$ is its least weight. Thus $C$ is
+nondecreasing. The main theorem has \emph{no numerical onset}. The separate
+effective estimate is
+\begin{equation}\label{eq:effective-intro}
+ C(m)>m^3/100\qquad\text{for every integer }m\ge187081.
+\end{equation}
+Proposition~\ref{prop:effective} proves this separate estimate by a finite
+chain and an analytic tail.
+
+Section~\ref{sec:kernel} gives the integer-kernel equivalence, the length
+form and elementary bounds, and the quadratic bound.
+Section~\ref{sec:cubic} proves the signed cubic bound and the structure at
+cubic weight; Section~\ref{sec:local-length} proves nearby and growing
+opposite-sign counts and two explicit length bands.
+Section~\ref{sec:multiband} proves fixed-cover amplification and the
+bounded-doubling cover; Section~\ref{sec:finite} describes exact certificates
+for the finite record and derives prime-gap and conditional moment bounds.
+Section~\ref{sec:upper} proves the exponential upper bound;
+Section~\ref{sec:open} gives the residual-rank identity and dimension bound
+and states open sufficient routes to supercubic growth.
+
+\section{The integer kernel and its budgets}\label{sec:kernel}
+The elementary transforms are
+\begin{equation}\label{eq:transforms}
+ d_k(\lambda)=\prod_i\binom{e_i+k-1}{e_i}
+ =\sum_{r=1}^k\binom{k}{r}a_r(\lambda),\qquad
+ \frac{d_{j+1}(\lambda)}{d_j(\lambda)}=\frac{P_\lambda(j)}{j^w}.
+\end{equation}
+The product distributes each prime's exponent among $k$ slots. The sum first
+chooses the nonunit slots. The triangular transform has diagonal entries one,
+so equal first $m$ counts, with $w$ given, are equivalent to equal values
+$P(1),\ldots,P(m-1)$. The prime bases have no role in these identities.
+
+For columns $e=1,\ldots,E$, define the integer matrix
+\begin{equation}\label{eq:matrix}
+ M_{m,E}=\bigl((1)_e,(e)_e,
+       (\nu_p(e+j))_e:1\le j<m,\ p\text{ prime}\bigr),
+\end{equation}
+with each displayed vector a row and only nonzero prime rows retained.
+Different shifts have different rows. Cancel common exponents from a
+collision and let $h_e$ be its signed multiplicity. Unique factorization
+and \eqref{eq:transforms} give the exact equivalence
+\begin{equation}\label{eq:integer-kernel}
+ h\in\Z^E\setminus\{0\},\quad M_{m,E}h=0,
+ \qquad S=\frac12\sum_e e|h_e|.
+\end{equation}
+Conversely the positive and negative parts of any such vector form a
+reduced collision: the first two rows equate their lengths and weights.
+Reduction preserves distinctness and decreases the common weight.
+
+\begin{proposition}[Length form and elementary bounds]\label{prop:length}
+For a collision of common reduced length $w$,
+\begin{equation}\label{eq:length}
+ P_\lambda(X)-P_\nu(X)
+ =R(X)\prod_{j=1}^{m-1}(X-j),\qquad
+ 0\ne R\in\Z[X],\quad\deg R\le w-m-1.
+\end{equation}
+Put $a=\min\supp h$, $E=\max\supp h$, $N=\sum_e|h_e|=2w$, and
+$\mu=\max_e|h_e|$. Then
+\begin{equation}\label{eq:budgets}
+ w\ge m+1,\quad S\ge wa,\quad S\ge E+m,
+ \quad N\le2S/a,\quad |h_a|\ge1.
+\end{equation}
+If $e$ is on the first side, then
+\begin{equation}\label{eq:opposite}
+ \prod_{f\in\nu}(f-e)=(-1)^mR(-e)\prod_{j=1}^{m-1}(e+j),
+ \qquad R(-e)\ne0.
+\end{equation}
+Every prime dividing $e+j$ therefore divides a difference to the opposite side.
+\end{proposition}
+\begin{proof}
+The monic leading terms and the equal weight coefficients cancel, leaving
+a nonzero polynomial of degree at most $w-2$. It vanishes at
+$1,\ldots,m-1$; division by their monic integer product proves
+\eqref{eq:length}, hence $w\ge m+1$. Each side has at least $m+1$ positive
+entries, and the side containing $E$ has at least $m$ others. These facts
+give \eqref{eq:budgets}. Evaluation at $X=-e$ proves \eqref{eq:opposite};
+reduction makes its left side nonzero.
+\end{proof}
+
+Let $K(m)$ be the least $E$ for which $M_{m,E}$ has a nonzero rational
+kernel. For fixed $m$ its number of rows is at most
+$2+(m-1)\pi(E+m-1)=o(E)$, so $K(m)$ is finite. A kernel extends by zero
+when $E$ increases. The largest exponent of a collision is at least $K(m)$;
+therefore
+\begin{equation}\label{eq:rank-weight}
+ C(m)\ge K(m)+m.
+\end{equation}
+For an integer $T\ge m+1$, the finite exclusion problem is precisely
+\begin{equation}\label{eq:exclusion}
+ C(m)>T\iff
+ \nexists h\in\Z^{T-m}\setminus\{0\}:
+ M_{m,T-m}h=0,\quad\sum_e e|h_e|\le2T.
+\end{equation}
+A nonzero rational kernel need not contain a small integer vector.
+
+\begin{proposition}[Quadratic bound]\label{prop:quadratic}
+For every $m\ge1$, $C(m)\ge\ceil{(m+1)(m+6)/4}$.
+\end{proposition}
+\begin{proof}
+If the reduced support has $t$ distinct labels, set
+$f(x)=\sum_e h_e\log(x+e)$. The two affine balances imply $f(x)\to0$
+and make the numerator of $f'(x)=\sum_e h_e/(x+e)$ have degree at most
+$t-3$. This numerator is nonzero. For $m\ge2$, the $m-1$ zeros of $f$
+at the shifts give $m-2$ interior derivative zeros and one more to the
+right of $m-1$: a nonzero value there, together with the limiting value
+zero, forces an interior extremum of $|f|$. Hence $t\ge m+2$.
+For $m=1$, a nonzero numerator gives $t\ge3$. Since $2w\ge2m+2$,
+\[
+ 2S\ge t(t+1)/2+\max(0,2m+2-t)
+ \ge (m+1)(m+6)/2.
+\]
+The first expression increases for $t\ge m+2$; division and rounding
+prove the result.
+\end{proof}
+
+\section{The signed cubic bound}\label{sec:cubic}
+\begin{theorem}\label{thm:cubic}
+For all sufficiently large $m$, $C(m)>m^3/5$. In particular
+$\liminf_{m\to\infty}C(m)/m^3\ge1/5$.
+\end{theorem}
+Throughout the proof fix $D\ge1$ and consider reduced collisions with
+$S\le Dm^3$. All limiting estimates are uniform over this class. Their
+constants may depend on $D$. Write $\log=\ln$ and normalize the Chebyshev
+polynomial by $T_n(\cos\theta)=\cos(n\theta)$ \cite{dlmf}.
+The valuation equations imply the measured logarithmic equations
+\begin{equation}\label{eq:logs}
+ \sum_eh_e\log(e+j)=0\qquad(1\le j<m).
+\end{equation}
+
+Lemma~\ref{lem:coarse} first restricts the least support point $a$ and the
+total multiplicity $N$ under the cubic weight budget.
+Lemma~\ref{lem:lift} then lifts polynomial tests to exact linear combinations
+of the logarithms in \eqref{eq:logs}, with the vanishing total error recorded
+in \eqref{eq:error-asymptotic}.
+The main step is the signed, weighted overlap estimate \eqref{eq:local}:
+retaining only the opposite-sign terms in the large-prime Gram system
+$Gh=0$ of \eqref{eq:gram} bounds the local multiplicities by the
+opposite-side exponent weight.
+Combining this estimate with the lifted Fej\'er test and the integer anchor
+in \eqref{eq:filter-ineq} yields the bootstrap \eqref{eq:bootstrap}, which
+confines $a/m^2$ to a compact subinterval of $(0,\infty)$.
+The concentrated window \eqref{eq:window} then gives the uniform limiting
+sum \eqref{eq:Phi}.
+For hypothetical collisions with $S\le m^3/5$ at arbitrarily large depths,
+the local estimate, exact lift, and Lemma~\ref{lem:scalar} contradict
+\eqref{eq:filter-ineq}, proving Theorem~\ref{thm:cubic}.
+Corollary~\ref{cor:structure} records the resulting structure at cubic weight;
+Proposition~\ref{prop:effective} in Section~\ref{sec:effective} gives the
+separate effective coefficient.
+
+\subsection{A coarse restriction and an exact lift}
+\begin{lemma}[Coarse restriction]\label{lem:coarse}
+For $m\ge5$, put $r=2\lfloor(m-1)/2\rfloor$, $n=r/2-1$, and
+$\gamma=(r+1)/2$. Fix $D\ge1$. Every reduced collision of weight
+$S\le Dm^3$ satisfies
+\begin{equation}\label{eq:coarse-finite}
+ S\ge\frac1{16\gamma}\exp\!\left(\frac{2n}{\sqrt{a+\gamma}}\right),
+ \qquad
+ a\ge\frac{(m-4)^2}{(4\log m+\log(8D))^2}-\frac m2.
+\end{equation}
+Consequently $a\ge m^2/(32\log^2m)$ eventually,
+$a\le Dm^2$, and $N=O_D(m\log^2m)$.
+\end{lemma}
+\begin{proof}
+Set $b=a+1+\gamma$,
+$Q(t)=(t+\gamma)^nT_n(2b/(t+\gamma)-1)$, and
+\[
+ F_0(x)=\int_x^\infty
+     \frac{Q(t)^2}{\prod_{j=1}^r(t+j)}\,dt.
+\]
+The numerator has degree at most $r-2$. Partial fractions therefore
+express $F_0$ exactly as a linear combination of the available logarithms,
+with residues summing to zero. It is positive and decreasing. Annihilation
+and $|h_a|\ge1$ give
+$2S\ge a+(a+1)F_0(a)/F_0(a+1)$.
+The factor $\rho(t)=(t+\gamma)^r/\prod_j(t+j)$ is decreasing by
+$r/(t+\gamma)\le\sum_j1/(t+j)$. Substitute
+$y=2b/(t+\gamma)-1$ in the remaining factor of the integrand. With
+$u=a+\gamma$ this gives
+\[
+ \frac{F_0(a)}{F_0(a+1)}
+ \ge1+\frac{\int_1^{1+2/u}T_n(y)^2\,dy}
+                 {\int_{-1}^1T_n(y)^2\,dy}
+ \ge1+\frac{T_n(1+1/u)^2}{2u}.
+\]
+Use $T_n(y)=\cosh(n\acosh y)$ for $y\ge1$,
+$\acosh(1+1/u)\ge u^{-1/2}$ for $u\ge1$, and
+$(a+1)/(a+\gamma)\ge1/\gamma$. These prove the first inequality.
+Now $16\gamma S\le8Dm^4$, $2n\ge m-4$, and $\gamma\le m/2$
+give the second. Its leading term is $(1/16+o(1))m^2/\log^2m$;
+\eqref{eq:budgets} gives the rest.
+\end{proof}
+
+\begin{lemma}[Exact logarithmic lift]\label{lem:lift}
+Let $r\ge2$ be even, $\gamma=(r+1)/2$, $A=a+\gamma$, and
+$\Lambda=r(r^2-1)/(24A^2)<1$. If $g(0)=0$, $\deg g=d$, and
+$d+2\ell\le r-1$ for an integer $\ell\ge0$, an exact linear combination
+$F$ of $\log(x+1),\ldots,\log(x+r)$ satisfies
+\begin{equation}\label{eq:lift}
+ \left|F(x)-g\!\left(\frac A{x+\gamma}\right)\right|
+ \le\frac{\|g'\|_{[0,1]}\Lambda^{\ell+1}}
+ {(2\ell+3)(\ell+1)!(1-\Lambda)^2}
+ \left(\frac A{x+\gamma}\right)^{2\ell+3}\quad(x\ge a).
+\end{equation}
+One may use $\|g'\|\le2d^2\|g\|\le4d^3\|g\|$ for $d\ge1$.
+\end{lemma}
+\begin{proof}
+Set $t_i=(i-\tfrac12)^2/A^2$ for $1\le i\le r/2$; their sum is
+$\Lambda$. Let $P(v)=\prod_i(1-t_iv^2)$ and let $B_\ell$ truncate
+its elementary-symmetric expansion after degree $2\ell$. Since
+$e_k(t)\le\Lambda^k/k!$, on $[0,1]$ we have
+\[
+ P\ge1-\Lambda,\qquad
+ |P-B_\ell|\le
+ \frac{\Lambda^{\ell+1}v^{2\ell+2}}{(\ell+1)!(1-\Lambda)}.
+\]
+Take $F(x)=\int_0^{A/(x+\gamma)}g'(v)B_\ell(v)/P(v)\,dv$.
+Integration proves \eqref{eq:lift}. For exact span membership, the substitution
+$v=A/(t+\gamma)$ gives numerator
+$A(t+\gamma)^{r-2}(g'B_\ell)(A/(t+\gamma))$ over
+$\prod_{j=1}^r(t+j)$; the numerator is a polynomial of degree at most
+$r-2$. Partial fractions and decay at infinity give the asserted logarithms.
+Finally Markov's inequality on $[-1,1]$, applied to $g((y+1)/2)$,
+gives the derivative bound.
+\end{proof}
+
+For the two tests below choose
+\begin{equation}\label{eq:degree-choice}
+ r=2\lfloor(m-1)/2\rfloor,\quad\gamma=(r+1)/2,\quad
+ A=a+\gamma,\quad\ell=8,\quad q=r/2-9.
+\end{equation}
+They have degree $d=2q$, norm at most one, and $g(1)=1$.
+Lemma~\ref{lem:coarse} implies
+\begin{equation}\label{eq:error-asymptotic}
+ A/a\to1,\quad q/m\to\tfrac12,\quad
+ \Lambda=O_D(m^{-1}\log^4m),\quad
+ \Delta=O_D(m^{-6}\log^{36}m),\quad N\Delta=o(1),
+\end{equation}
+where $\Delta$ is the coefficient of the power in \eqref{eq:lift} with
+$\|g'\|$ replaced by $4d^3$.
+
+\subsection{A signed, weighted overlap estimate}
+Put $H=m-1$ and
+\begin{equation}\label{eq:gram}
+ Y=\max\{(\ceil D+1)m,\ceil{\sqrt{4a+H}}\},\qquad
+ G_{ef}=\sum_{j=1}^H\sum_{p>Y}(\log p)\nu_p(e+j)\nu_p(f+j).
+\end{equation}
+Then $Gh=0$ and every entry is nonnegative. The local estimate needed
+for the cubic coefficient is
+\begin{equation}\label{eq:local}
+ \frac{G_{ef}}{f}\le\frac{\log(4a)}a\quad
+ (a\le e\le2a,\ f\ne e),\qquad
+ |h_e|\le(2+o(1))\frac{S}{ma}\quad(a\le e\le2a).
+\end{equation}
+Here and below $e,f$ are support labels. To prove it, note that $p>Y\ge m$
+meets a column at at most one shift. All valuations are at most two, since
+$E+H\le Dm^3+m-1<(Y+1)^3$; on labels at most $4a$ they are at most one.
+For $f\le4a$, the shared prime product divides $|e-f|$, so
+$G_{ef}\le\log(4a)$. For $f>4a$, it divides $(e-f)^2$, giving
+$G_{ef}\le2\log f$. Monotonicity of $\log x/x$ proves the weighted bound.
+
+For every prime and every block,
+$\nu_p(\prod_{j=1}^H(e+j))\le\nu_p(H!)+\max_j\nu_p(e+j)$.
+Thus deletion of the small-prime contribution gives
+\begin{equation}\label{eq:diagonal}
+ G_{ee}\ge H\log(a+1)-\log(H!)-\pi(Y)\log(E+H)
+ \ge(1-o(1))m\log m.
+\end{equation}
+For the last step, $Y=O_D(m)$, $\pi(Y)=O_D(m/\log m)$
+\cite[Corollary 1, (3.6)]{rosser}, and Lemma~\ref{lem:coarse} applies.
+Retain only opposite-sign terms in the $e$ row of $Gh=0$.
+Their exponent weight is $S$, hence
+\[
+ |h_e|G_{ee}\le\sum_{h_fh_e<0}G_{ef}|h_f|
+ \le S\log(4a)/a.
+\]
+Since $\log(4a)\le2\log m+O_D(1)$, this proves \eqref{eq:local}.
+The coefficient estimate is local to $[a,2a]$, not a global bound for $\mu$.
+
+\subsection{Bootstrap and the concentrated window}
+Use first the polynomial
+\[
+ g(v)=v^2\left(\frac{1-T_q(2v-1)}{2q^2(1-v)}\right)^2.
+\]
+The removable value at $v=1$ is one. The quotient is the normalized
+Fej\'er kernel: writing $2v-1=\cos\theta$, it equals
+$[\sin(q\theta/2)/(q\sin(\theta/2))]^2$. Hence $0\le g\le1$,
+$g(0)=0$, $g(1)=1$, and $\deg g=2q$. For integers $s\ge1$,
+\begin{equation}\label{eq:fejer-tail}
+ g\!\left(\frac A{A+s}\right)\le\frac{A^2}{q^4s^2},\qquad
+ \sum_{s\ge1}g\!\left(\frac A{A+s}\right)\le\zeta(2)A^2/q^4.
+\end{equation}
+The exact lift, annihilation, and integer anchor give
+\begin{equation}\label{eq:filter-ineq}
+ 1\le\sum_{e>a}|h_e|g\!\left(\frac A{e+\gamma}\right)+N\Delta.
+\end{equation}
+For $e>2a$ the test is $O(m^{-4})$, making that entire contribution
+$o(1)$. On $a<e\le2a$, apply \eqref{eq:local} and sum
+\eqref{eq:fejer-tail}. This proves the uniform bootstrap
+\begin{equation}\label{eq:bootstrap}
+ 1\le(32\zeta(2)+o(1))\frac{Sa}{m^5},\qquad
+ \left(\frac1{32\zeta(2)D}-o(1)\right)m^2\le a\le Dm^2.
+\end{equation}
+Using $a\le S/(m+1)$ already gives the analytic precursor
+$\liminf C(m)/m^3\ge1/\sqrt{32\zeta(2)}=\sqrt3/(4\pi)$.
+
+The stronger coefficient uses
+\begin{equation}\label{eq:window}
+ V_q(v)=\frac{q^2+2\sum_{j=1}^{q-1}(q^2-j^2)T_j(2v-1)}{q(4q^2-1)/3},
+ \qquad g_q(v)=v^2V_q(v)^2.
+\end{equation}
+Its cosine weights are nonnegative and sum to its denominator, so it has
+the same degree, norm, and endpoint properties. The second differences of
+$w_j=q^2-j^2$ on $|j|\le q$, extended by zero, have absolute sum
+$4(2q-1)$. Applying the multiplier $4\sin^2(\theta/2)$ to
+$\sum_jw_je^{ij\theta}$ therefore gives
+\begin{equation}\label{eq:window-tail}
+ g_q\!\left(\frac A{A+s}\right)
+ \le\frac{9A^2}{q^2(2q+1)^2s^2}.
+\end{equation}
+If $q/m\to1/2$ and $A/m^2\to t>0$, its sum over $s\ge1$ converges to
+\begin{equation}\label{eq:Phi}
+ \Phi(t)=\sum_{s=1}^{\infty}
+ \left[\frac{3(\sin x_s-x_s\cos x_s)}{x_s^3}\right]^2,
+ \qquad x_s=\sqrt{s/t}.
+\end{equation}
+Indeed for fixed $s$, $q\theta\to x_s$ when
+$\theta=2\arcsin\sqrt{s/(A+s)}$, and the normalized cosine sum tends to
+$\tfrac34\int_{-1}^1(1-u^2)\cos(x_su)\,du
+=3(\sin x_s-x_s\cos x_s)/x_s^3$.
+Dominated convergence, using the uniform $s^{-2}$ majorant in
+\eqref{eq:window-tail}, justifies the sum over $s$ and makes its limit
+uniform for $t$ in any compact subinterval of $(0,\infty)$.
+
+\begin{lemma}[Computer-assisted interval proof]\label{lem:scalar}
+For every real $0<t\le1/5$, $(2/(5t))\Phi(t)<99/100$.
+\end{lemma}
+\begin{proof}
+Write $J(x)=\sin x-x\cos x$. The bound $|J(x)|^2\le1+x^2$ gives
+$\Phi(t)/t\le9t\zeta(2)+9t^2\zeta(3)$. Integral tails after the first
+five and two terms give $\zeta(2)<5/3$ and $\zeta(3)<5/4$;
+the claimed left side is at most $129/200$ for $t\le1/10$.
+
+For $1/10\le t\le1/5$, retain the first 128 summands of $\Phi(t)/t$.
+The omitted tail is at most $11529/819200$. Its retained summands are
+$9J(x)^2/(sx^4)$ with $x=\sqrt{s/t}$; differentiating, using
+$J'=x\sin x$, $|J|\le1+x$, and $x>2$, bounds each derivative by
+$(9/s^2)(11/2+x)$. Since $x\le\sqrt{10s}$ and
+$\zeta(3/2)<3$, the total Lipschitz constant is less than 169.
+Divide the interval into 200 cells of width $1/2000$, centered at
+$t_i=(401+2i)/4000$ for $0\le i<200$. Exact outward upper enclosures
+$U_i$ of the retained sum satisfy
+\begin{equation}\label{eq:scalar-cells}
+ \frac25\left(U_i+\frac{169}{4000}+\frac{11529}{819200}\right)
+ \le\frac{983856135437}{10^{12}}<\frac{99}{100}.
+\end{equation}
+The $200$ rational upper bounds for the full left side of
+\eqref{eq:scalar-cells}, rounded upward to the grid $10^{-12}\Z$, are in
+\texttt{anc/scalar\_cells.json} \cite{ancillary}.
+Their maximum is $983856135437/10^{12}=0.983856135437<99/100$,
+at cell $i=199$, of midpoint $799/4000$. The file's SHA-256 is
+\begin{center}\small\ttfamily
+dc81a80377660c927634b3ce3123c2874e6f29b799a2f6ec064ac22b72094c27
+\end{center}
+A fully rational prescription for these outward-rounded cell bounds
+is to evaluate
+\[
+ K(z)=\frac{3(\sin\sqrt z-\sqrt z\cos\sqrt z)}{z^{3/2}}
+ =\sum_{n=0}^{\infty}\frac{(-1)^n6(n+1)z^n}{(2n+3)!}
+\]
+at $z=s/t_i$, where $5\le z\le1280$. Start at $a_0=1$ and apply
+\[
+ a_{n+1}=-\frac{z(n+2)a_n}{(n+1)(2n+5)(2n+4)}\quad(0\le n<100).
+\]
+Every multiplication or division is rounded outward on the grid
+$B^{-1}\Z$, $B=2^{320}$; additions on this grid are exact.
+After summing through $a_{100}$, enlarge each endpoint by
+$\ceil{BR_{100}}/B$, where $R_{100}=6\cdot102\cdot1280^{101}/205!$.
+This bounds the alternating tail: its successive absolute-term ratio
+from index 101 is at most $1280\cdot103/(102\cdot207\cdot206)<1$
+and decreases. Square the enlarged interval, taking the larger endpoint
+square for its upper bound $u_{i,s}$, again rounded up. Then
+$U_i=t_i^{-1}\sum_{s=1}^{128}u_{i,s}$ is the exact upper enclosure used
+in \eqref{eq:scalar-cells}. Rounding the full left side of
+\eqref{eq:scalar-cells} upward to $10^{-12}\Z$ gives the entries of the
+hashed file. The Lipschitz and tail bounds cover every real parameter in
+each cell.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+Suppose reduced collisions with $S\le m^3/5$ exist at arbitrarily large
+depths, and use $D=1$. The bootstrap and $\zeta(2)<5/3$ give
+$a/m^2\ge3/32-o(1)>1/16$ eventually, whereas $a/m^2\le1/5$.
+Set $t=a/m^2$. Apply \eqref{eq:filter-ineq} to $g_q$.
+The lifting error and all terms with $e>2a$ are $o(1)$.
+For the remaining terms use \eqref{eq:local} and the uniform limit
+\eqref{eq:Phi}, noting $A/m^2=t+o(1)$. Uniformly,
+\[
+ 1\le(2+o(1))\frac{S}{ma}(\Phi(t)+o(1))+o(1)
+ \le\frac{2}{5t}\Phi(t)+o(1)<\frac{99}{100}+o(1),
+\]
+a contradiction. Reduction cannot increase weight, which proves the
+assertion for all collisions.
+\end{proof}
+
+\subsection{Structure and the separate effective coefficient}\label{sec:effective}
+\begin{corollary}[Structure at cubic weight]\label{cor:structure}
+Fix $D\ge1$. Uniformly over reduced collisions with $S\le Dm^3$,
+\begin{align}\label{eq:structure}
+ \left(\frac1{32\zeta(2)D}-o(1)\right)m^2&\le a\le Dm^2,\notag\\
+ m+1\le w&\le(32\zeta(2)D^2+o(1))m,\qquad
+ \mu\le192\zeta(2)D^2+o(1).
+\end{align}
+Also $S^2\ge(1-o(1))wm^5/(32\zeta(2))$. No effective onset is asserted.
+\end{corollary}
+\begin{proof}
+The bootstrap and $w\le S/a$ give the first two bounds; substituting
+$a\le S/w$ in the bootstrap gives the bound for $S^2$.
+For the global multiplicity bound, use the Gram matrix with cutoff
+$Y_0=(\ceil D+1)m$. Valuations are at most two, and for two shared
+valuations $u,v$ at their unique common shift,
+$uv\le2\min(u,v)\le2\nu_p(e-f)$. Thus
+$G_{ef}\le2\log|e-f|\le6\log m+O_D(1)$ for $e\ne f$,
+while \eqref{eq:diagonal} still holds. At a coordinate of magnitude
+$\mu$, opposite-sign mass is exactly $N/2$, giving
+$\mu\le(3+o(1))N/m$. The length bound completes the proof.
+\end{proof}
+
+
+\begin{remark}[Prime-source weight demand]\label{rem:prime-weight}
+For a reduced collision, let $e\in\supp h$ satisfy $e^2>E+m-1$, and put
+$d_m(e)=\pi(e+m-1)-\pi(e)$. Then
+\begin{equation}\label{eq:prime-weight}
+ |h_e|\sum_{\substack{1\le j<m\\e+j\ \mathrm{prime}}}(2e+j)
+ \le\sum_{\substack{f>2e\\h_fh_e<0}}f|h_f|\le S.
+\end{equation}
+Indeed, for a prime $p=e+j$, every other label on its row is
+$f=vp-j$ with $v\ge2$, and thus $f\ge2e+j>2e$.
+The case $v=1$ gives the original label $e$. All valuations on this row
+are one because $p^2>e^2>E+m-1$, so its opposite-sign multiplicities sum
+to at least $|h_e|$. Two different source primes cannot share another
+label: their product would divide the nonzero difference $f-e$, while
+exceeding $E$. Summing the disjoint opposite-sign weighted masses proves
+\eqref{eq:prime-weight}. In particular,
+$2e\,d_m(e)|h_e|\le S$. For each fixed $D>0$ and $0<\delta\le1$,
+a reduced collision with $S\le Dm^3$ therefore has
+\[
+ d_m(e)\le\frac D2m^{1-\delta}
+ \qquad(e\ge m^{2+\delta})
+\]
+for all sufficiently large $m$. This restriction on individual high
+support points does not exclude their lying in exceptional prime-poor
+blocks.
+\end{remark}
+
+\begin{proposition}[Effective cubic bound]\label{prop:effective}
+For every integer $m\ge187081$, one has $C(m)>m^3/100$.
+\end{proposition}
+\begin{proof}
+We give a rational sufficient inequality, its $138$ certified finite
+instances, and then a uniform analytic tail. For $m\ge40$ and integer $1\le T\le m^3$, retain $r,n,\gamma$ from
+Lemma~\ref{lem:coarse}. Choose rational $U>\log(16\gamma T)$ and set
+\[
+ a_- =\max\{1,\floor{(2n)^2/U^2-\gamma}+1\},\quad
+ a_+=\floor{T/(m+1)},\quad A_\pm=a_\pm+\gamma.
+\]
+An empty interval excludes the collision. Otherwise choose integers
+$\ell\ge0,q\ge1$ with $2q+2\ell\le r-1$, put
+$p_0=2\ell+3$, $\Lambda_*=r(r^2-1)/(24A_-^2)<1$, and
+\[
+ \Delta_* =\frac{4(2q)^3\Lambda_*^{\ell+1}}
+ {p_0(\ell+1)!(1-\Lambda_*)^2},\qquad
+ V=\max\{A_-^2/a_-,A_+^2/a_+\}.
+\]
+Let $\delta>0$ be a rational lower enclosure of
+\[
+ (m-1)\log\frac{a_-+1}{m-1}
+ -\frac{125506}{100000}\frac{m\log(T+m-1)}{\log m},
+\]
+and $b$ a rational upper enclosure of $2\log T$; write $\Gamma=b/\delta$.
+The sufficient test is
+\begin{equation}\label{eq:finite-test}
+ \Delta_*+\frac{4\Gamma TV}{q^4}
+ +\frac{2\Gamma T\Delta_*}{p_0-1}(1+\gamma/a_-)<1.
+\end{equation}
+To derive the test, use the Gram matrix with cutoff $p>m$.
+Under $T\le m^3$ every valuation is at most two, so its off-diagonal
+entries are at most $2\log|e-f|\le b$. The factorial deletion bound
+and $\pi(m)<1.25506m/\log m$ \cite[Corollary 1, (3.6)]{rosser}
+give diagonal entries at least $\delta$. At a coordinate of magnitude
+$\mu$, annihilation therefore gives
+$\mu\delta\le b(N-\mu)\le bN$, hence $\mu\le2\Gamma T/a$.
+For the Fej\'er test, the pointwise error in Lemma~\ref{lem:lift} is
+summable over integer offsets:
+\[
+ \sum_{s\ge1}\left(\frac A{A+s}\right)^{p_0}
+ \le\int_0^\infty\left(\frac A{A+t}\right)^{p_0}\,dt
+ =\frac A{p_0-1}.
+\]
+Annihilation and the integer anchor imply the necessary inequality
+\begin{equation}\label{eq:finite-necessary}
+ 1\le\Delta+\mu\left(\frac{\zeta(2)A^2}{q^4}
+                         +\frac{\Delta A}{p_0-1}\right).
+\end{equation}
+Throughout $[a_-,a_+]$, $\Delta\le\Delta_*$: $\Lambda$ decreases as
+$A=a+\gamma$ increases, while $\Lambda^{\ell+1}/(1-\Lambda)^2$
+increases on $(0,1)$. Also $(a+\gamma)^2/a\le V$, because
+$a+2\gamma+\gamma^2/a$ is convex.
+Using $\zeta(2)<2$ bounds the right side by that of
+\eqref{eq:finite-test}; its strict inequality is a contradiction.
+All transcendental quantities in this test are enclosed by rationals.
+For instance, after binary normalization to $1\le y\le2$, use
+\[
+ \log y=2\sum_{k=0}^{N-1}\frac{z^{2k+1}}{2k+1}+R_N,\qquad
+ 0\le R_N\le\frac{2z^{2N+1}}{(2N+1)(1-z^2)},\quad
+ z=\frac{y-1}{y+1}.
+\]
+The same identity encloses $\log2$. Exact rational comparisons decide
+the test, not rounded logarithms or displayed decimal diagnostics.
+
+The certificate \texttt{anc/cubic\_chain\_m187081.json}
+records $138$ successful instances of \eqref{eq:finite-test}. Its SHA-256 is
+\begin{center}\small\ttfamily
+77981c1aefac988205a1379e32f1b4eee1065813a1204a8922fb14f1147ccc6f
+\end{center}
+Every parameter tuple $(m_i,T_i,\ell_i,q_i)$, $0\le i<138$, is printed
+in the $138$-row table \path{anc/chain_table_v16.pdf} and recorded in
+\path{anc/chain_table_v16.csv}
+\cite{ancillary}. Here $\ell_i$ is the logarithmic-lift correction order.
+The tested parameters satisfy the explicit rule
+\[
+ r_i=2\floor{(m_i-1)/2},\qquad q_i=r_i/2-\ell_i-1,
+\]
+where $q_i$ is the Fej\'er parameter in \eqref{eq:finite-test}. The initial depth is $m_0=187081$; define
+$m_{138}=2^{100}$ as a terminal sentinel, not an additional tested depth.
+The exact integer joins satisfy
+\[
+ \left\lfloor\frac{(m_{i+1}-1)^3}{100}\right\rfloor\le T_i
+ \qquad(0\le i<138).
+\]
+For $m_i\le m<m_{i+1}$, integrality and monotonicity give
+$C(m)\ge C(m_i)\ge T_i+1>m^3/100$.
+Thus the finite chain covers every integer $187081\le m<2^{100}$.
+
+For the all-integer tail, suppose $m\ge2^{100}$ and $S\le m^3/100$,
+and write $L=\log m$. The elementary bounds $2/3<\log2<7/10$ give
+$64<L$ and $m\ge64L^2$: check at $2^{100}$ and use monotonicity of
+$e^L/L^2$. In \eqref{eq:coarse-finite} use the weaker budget $D=1$,
+$m-4\ge9m/10$, and $\log8\le L/2$, to obtain
+\[
+ a\ge\frac{m^2}{25L^2}-\frac m2
+ \ge\frac{m^2}{32L^2}\ge m.
+\]
+The global Gram diagonal is at least
+$(m-1)\log((a+1)/(m-1))-5m\ge\tfrac12mL$.
+Here the small-prime loss is below $5m$ by
+$\pi(m)<4m/(3L)$ and $\log(E+m-1)<3L+1$;
+$\log32+2\log L\le L/4$ for $L\ge64$ gives the remaining estimate.
+Its off-diagonal entries are at most $6L$, so
+$\mu\le12N/m\le24S/(am)$.
+Choose $\ell=8$, $q=r/2-9\ge m/3$, $A=a+\gamma\le3a/2$, and
+$p_0=19$. The main term of \eqref{eq:finite-necessary} is at most
+\[
+ \frac{2\mu A^2}{q^4}
+ \le\frac{8748Sa}{m^5}\le\frac{8748S^2}{m^6}
+ \le\frac{8748}{10000}<\frac78.
+\]
+Also $\Lambda<43L^4/m<1/2$ and
+$\Delta\le16\cdot43^9L^{36}/(19\cdot9!m^6)$.
+The functions $L^4e^{-L}$ and $L^{36}e^{-4L}$ decrease for $L\ge64$.
+At the initial endpoint $L<70$, the exact comparisons
+\[
+ \frac{43\cdot70^4}{2^{100}}<\frac12,\qquad
+ \frac{16\cdot43^9\cdot70^{36}}{19\cdot9!\,2^{400}}<\frac18
+\]
+follow already from $43<2^6$, $70<2^7$. Thus
+\[
+ \Delta+\frac{\mu\Delta A}{18}
+ \le\Delta(1+2S/m)\le m^2\Delta<\frac18.
+\]
+The necessary right side is strictly less than one. This proves the
+tail for every integer $m\ge2^{100}$ and completes
+Proposition~\ref{prop:effective}. Neither the onset 187081 nor the
+coefficient $1/100$ is assigned to Theorem~\ref{thm:cubic}.
+\end{proof}
+
+
+
+\section{Localization and restrictions on length}\label{sec:local-length}
+For fixed $D\ge1$, orient $h_a>0$. Corollary~\ref{cor:structure} gives,
+eventually and uniformly,
+\begin{equation}\label{eq:loc-inputs}
+ a\ge m^2/(128D),\quad a\le Dm^2,\quad
+ N\le256D^2m,\quad\mu\le512D^2.
+\end{equation}
+These are structural, not merely the coarse $m^2/\log^2m$ estimates.
+They have no specified numerical onset.
+
+\begin{proposition}[Nearby opposite signs]\label{prop:neighbor}
+There is an opposite-sign label in $(a,a+\ceil{64D^2}]$ eventually.
+For each fixed integer $b\ge1$, there is a radius $L_{D,b}$ independent
+of $m$ containing at least $b$ distinct opposite-sign labels eventually.
+\end{proposition}
+\begin{proof}
+For the first claim use the Fej\'er test in \eqref{eq:fejer-tail} with
+\eqref{eq:degree-choice}. If every negative label has offset greater than
+$G=\ceil{64D^2}$, its local contribution is at most
+\[
+ (2+o(1))\frac{S}{ma}\frac{A^2}{q^4}\sum_{s>G}s^{-2}
+ \le32D^2/G+o(1)\le\tfrac12+o(1).
+\]
+The remote contribution and lifting error tend to zero, contradicting the
+positive integer anchor. This uses the local bound \eqref{eq:local}.
+
+For the second claim, suppose the $k<b$ negative offsets within radius
+$L$ are $s_i$, and put $v_s=A/(A+s)$,
+$Z(v)=\prod_i(v-v_{s_i})/(1-v_{s_i})$. Then
+$\|Z^2\|\le((A+L)^k/k!)^2$ and
+$(v_s-v_{s_i})/(1-v_{s_i})=v_s(1-s/s_i)$.
+Use $g=v^2Z^2J_q^{2k+2}$, where
+$J_q=(1-T_q(2v-1))/(2q^2(1-v))$, with
+$\ell=4k+8$ and $q=\lfloor(r-1-2\ell)/(2k+2)\rfloor$.
+Its degree is $2q(k+1)$, and for $s>L$,
+\[
+ g(v_s)\le\frac{A^{2k+2}}{q^{4k+4}(k!)^2s^2}.
+\]
+Eventually $A/q^2\le8D(k+1)^2$. Thus the negative tail is at most
+$1/4$ for
+\[
+ L=L_{D,b}:=\ceil{2048D^2\max_{0\le k<b}
+                   \frac{[8D(k+1)^2]^{2k+2}}{(k!)^2}}.
+\]
+For each such fixed $k$, $\|g\|=O_{D,b}(m^{4k})$ and $\Lambda=O_D(m^{-1})$;
+Lemma~\ref{lem:lift} gives $\Delta=O_{D,b}(m^{-6})$. The test sum is
+at least $3/4$ but has absolute value at most $N\Delta=o(1)$.
+\end{proof}
+
+\begin{proposition}[Growing opposite-sign count]\label{prop:growing}
+For fixed $D\ge1$, eventually and uniformly for integer
+$(\log m)^4\le L\le m^2/\log m$,
+\begin{equation}\label{eq:growing}
+ \#\{e\in(a,a+L]:h_eh_a<0\}
+ >\frac{\sqrt L}{40\sqrt D\log m}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a contrary count $k\le\sqrt L/(40\sqrt D\log m)$, use the mask $Z$
+from Proposition~\ref{prop:neighbor} on those $k$ negative nodes. Set
+$\ell=8k+12$, $q=\lfloor(r-3-2k-2\ell)/2\rfloor$,
+$\beta=A/(A+L)$, and
+\[
+ U(v)=\frac{T_q(2v/\beta-1)}{T_q(2/\beta-1)},\qquad
+ g(v)=v^2Z(v)^2U(v)^2.
+\]
+Uniformly over the range of $L$, $k=o(m)$, $2q\ge m/2$ eventually,
+and $d=2(k+q+1)$ obeys the lift budget. We have $g(1)=1$, $g\ge0$,
+and $\|g\|\le((A+L)^k/k!)^2\le m^{5k}$ eventually.
+The structural input $a\ge m^2/(128D)$ gives
+$2L/A\le256D/\log m\le1$. Since $A\le2Dm^2$ and
+$\acosh(1+u)\ge\sqrt u$ for $0\le u\le1$,
+$2q\acosh(1+2L/A)\ge\sqrt L/(2\sqrt D)$, whereas
+$5k\log m\le\sqrt L/(8\sqrt D)$.
+Consequently $g(v_s)\le4\exp(-3\sqrt L/(8\sqrt D))$ for $s>L$.
+Eventually $\Lambda\le m^{-3/4}\le1/2$, and Lemma~\ref{lem:lift} gives
+\[
+ \Delta\le16m^3m^{5k}(m^{-3/4})^{8k+13}
+          =16m^{-k-27/4}.
+\]
+The masked negative terms vanish. Every other positive term can be
+discarded, leaving an anchor of at least one and the two displayed errors
+multiplied by $N=O_D(m)$. Both vanish uniformly because
+$\sqrt L\ge(\log m)^2$, a contradiction.
+\end{proof}
+The labels counted have the opposite sign. For $L<m$ the result requires
+cancellation outside that short interval, but gives no count of distant clusters.
+
+\subsection{The polynomial quotient and integrality}
+Use positive-root coordinates
+\begin{equation}\label{eq:positive-length}
+ \mathcal P(t)-\mathcal Q(t)=\mathcal R(t)F_m(t),\qquad
+ F_m(t)=\prod_{j=1}^{m-1}(t+j),\qquad
+ q:=\deg\mathcal R\le w-m-1.
+\end{equation}
+Both monic polynomials have roots in a containing interval $[a,E]$.
+The actual degree $q$ may be strictly smaller than its upper bound.
+Write $c_q=\operatorname{lc}\mathcal R\ne0$.
+
+\begin{lemma}[Derivative comparison]\label{lem:comparison}
+For any monic real polynomial $H$ of degree $w$,
+\begin{equation}\label{eq:comparison}
+ \frac{q!|c_q|}{2}\le
+ \sup_{a\le t\le E}\left|\left(\frac{H(t)}{F_m(t)}\right)^{(q)}\right|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A nonzero combination of $s$ functions $(t+b_j)^{-u}$, with distinct
+$b_j>0$ and $u>0$, has at most $s-1$ positive zeros. Induct: divide by
+the first function, differentiate, and divide by the positive factor
+$u(t+b_1)^{u-1}$. This leaves
+$\sum_{j>1}\gamma_j(b_j-b_1)(t+b_j)^{-u-1}$; Rolle's theorem completes
+the induction, including multiplicities. Adding a polynomial of degree
+$L$ raises the bound to $L+s$, by taking $L+1$ derivatives first.
+
+Consequently $(\mathcal P/F_m)^{(k)}$ has exactly $w-k$ positive zeros,
+all in $[a,E]$, for $0\le k\le w-m+1$: the partial-fraction bound gives
+at most this number, while repeated Rolle gives at least this number.
+The same holds for $\mathcal Q$. Their $q$th derivatives differ by the
+constant $q!c_q$. Put $u=(\mathcal P/F_m)^{(q)}$,
+$z=(\mathcal Q/F_m)^{(q)}$, and $n=w-q$. Each has exactly $n$ positive
+zeros, counted with multiplicity, while their common derivative has exactly
+$n-1$. Thus the Rolle interlacing lists exhaust the same ordered critical
+points, with multiplicities retained. The positive leading behavior at
+infinity fixes the endpoint signs; after orienting $c_q>0$, the average
+$(u+z)/2$ has alternating values of magnitude at least $q!c_q/2$ at $a$,
+the common critical points, and $E$. These $n+1$ points are strictly ordered,
+since an adjacent repetition would require opposite signs of the same
+nonzero value. If \eqref{eq:comparison} failed, subtracting $(H/F_m)^{(q)}$
+would give $w-q$ positive zeros. Its numerator before differentiation
+has degree at most $w-1$, so the same bound allows at most $w-q-1$.
+\end{proof}
+
+Take the monic reciprocal Chebyshev comparison
+\[
+ H(t)=t^w\frac{T_w(Z(1/t))}{T_w(Z(0))},\qquad
+ Z(y)=\frac{2y-(1/a+1/E)}{1/a-1/E},\quad\rho=\frac{E+a}{E-a}.
+\]
+Since $\acosh\rho=2\operatorname{artanh}\sqrt{a/E}\ge2\sqrt{a/E}$,
+a constant quotient $c$ in \eqref{eq:positive-length} satisfies
+\begin{equation}\label{eq:constant-quotient}
+ |c|\le\frac{2E^{w-m+1}}{T_w(\rho)}
+ \le4E^{w-m+1}e^{-2w\sqrt{a/E}}.
+\end{equation}
+At $w=m+1$, $c$ is a nonzero integer, so
+$(m+1)\sqrt{a/E}\le\log(2E)$. If $S\le Dm^3$, this would force
+$a=O_D(m\log^2m)$, contrary to Corollary~\ref{cor:structure}.
+Thus the minimal length is eventually excluded at cubic weight.
+
+For $E\ge2a$, the same comparison and Cauchy's derivative estimate give
+\begin{equation}\label{eq:leading}
+ |c_q|\le8(32w^2/a)^q(2E)^{w-m+1}e^{-2w\sqrt{a/E}}.
+\end{equation}
+For detail, take complex radius
+$\delta=a(E-a)/(16Ew^2)\ge a/(32w^2)$.
+On each such disk, $|Z(1/z)-Z(1/t)|\le2/(15w^2)$.
+Iterated Markov bounds $\|T_w^{(j)}\|\le w^{2j}$ make its Taylor
+sum less than two. Also $|z+j|\ge|z|$ and $|z|\le2E$, so
+$|H(z)/F_m(z)|\le2(2E)^{w-m+1}/T_w(\rho)$.
+Cauchy and \eqref{eq:comparison} prove \eqref{eq:leading}.
+
+\begin{proposition}[Two explicit length bands]\label{prop:bands}
+For a collision supported in $[m^2/D,Dm^3]$, $D\ge1$, and
+$m\ge\ceil{(16D)^4}$, put
+\begin{equation}\label{eq:rlog}
+ r_{\log}=\min\left\{m-1,
+ \ceil{\frac{2\sqrt m/D-\log(32D^2m^6)}{\log(256D^2m^3)}}-1\right\}.
+\end{equation}
+Then $w\ge m+2+r_{\log}$ and
+$r_{\log}\sim2\sqrt m/(3D\log m)$. Under the weight bound
+$S\le Dm^3$ alone,
+for every $m\ge\ceil{2^{32}D^2}$ put
+\begin{equation}\label{eq:rwt}
+ r_{\rm wt}=\floor{\frac{\sqrt m}
+ {2\sqrt{50D}\log m\,\log(51200Dm^3(\log m)^2)}}.
+\end{equation}
+Then $1\le r_{\rm wt}\le m-1$ and $w\ge m+2+r_{\rm wt}$, with
+$r_{\rm wt}\sim\sqrt m/(6\sqrt{50D}\log^2m)$.
+\end{proposition}
+\begin{proof}
+For $0\le r\le m-1$, a contrary bound $w\le m+1+r$ gives $w\le2m$.
+In the window case, use $a=m^2/D$, $E=Dm^3$ in \eqref{eq:leading}:
+\[
+ \log|c_q|\le B+rL_{\log}-2\sqrt m/D,\quad
+ B=\log(32D^2m^6),\quad L_{\log}=\log(256D^2m^3).
+\]
+At $M=(16D)^4$, $B(M)=101\log2+26\log D<256D=\sqrt M/D$,
+using $\log2<1$ and $\log D\le D-1$. The difference
+$\sqrt m/D-B(m)$ has derivative $(\sqrt m-12D)/(2Dm)>0$ for $m\ge M$.
+Thus $B<\sqrt m/D$ throughout the asserted range, and the
+ceiling-minus-one choice in \eqref{eq:rlog} makes the logarithm strictly
+negative, even at an integral boundary. This contradicts $|c_q|\ge1$.
+
+For the weight-only case, \eqref{eq:coarse-finite} yields
+$a\ge A_0=m^2/(200\log^2m)$ when $m\ge\max(2^{16},8D)$:
+use $m-4\ge m/2$, $4\log m+\log(8D)\le5\log m$, and
+$m>100\log^2m$. The last inequality holds at $2^{16}$ using
+$\log2<7/10$ and then by monotonicity. With $E_0=Dm^3$,
+\eqref{eq:leading} becomes
+\[
+ \log|c_q|\le B_0+rL_{\rm wt}-Z,\quad
+ B_0=\log(32D^2m^6),\quad Z=\frac{\sqrt m}{\sqrt{50D}\log m},
+\]
+where $L_{\rm wt}=\log(51200Dm^3\log^2m)$.
+For $m\ge2^{32}D^2$, $B_0\le9\log m<Z/2$. To verify the strict
+second inequality, $\sqrt m/\log^2m$ increases in this range; at
+$M=2^{32}D^2$, put $u=\log D$. It suffices that
+\[
+ 65536>18\frac{71}{10}(112/5+2u)^2e^{-u/2}.
+\]
+The right side decreases for $u\ge0$ and at zero equals
+$8015616/125<65536$. Here $\sqrt{50}<71/10$ and $\log2<7/10$
+were used. Also $L_{\rm wt}<B_0$ follows from
+$1600\log^2m<16m\le Dm^3$, so $r_{\rm wt}\ge1$;
+$L_{\rm wt}>3\log m$ gives $r_{\rm wt}<\sqrt m<m-1$.
+The floor in \eqref{eq:rwt} makes
+$B_0+r_{\rm wt}L_{\rm wt}-Z<0$. Integrality again contradicts this.
+Finally both asymptotics follow by dividing the displayed logarithms
+by $\log m$.
+\end{proof}
+Structure transfers the stronger order $\sqrt m/\log m$ to the
+weight-only setting eventually, but transfers no numerical onset.
+The factor $(2E)^{w-m+1}$ remains even at small actual $q$; these estimates
+do not exclude all $w\le(1+\varepsilon)m$ for fixed $\varepsilon>0$.
+
+\section{Several short intervals and the reach of logarithms}\label{sec:multiband}
+\begin{theorem}[Fixed-cover amplification]\label{thm:multiband}
+Fix a positive integer $J$, $L>0$, and $0<c\le D$. For every sufficiently large
+$m\ge m_0(J,L,c,D)$, a nonzero real vector $h$ on integer labels in
+$[cm^2,Dm^3]$, satisfying \eqref{eq:logs} and supported in at most $J$
+intervals of diameter $Lm$, obeys
+\begin{equation}\label{eq:multiband}
+ \frac{\sum_e|h_e|}{|h_a|}
+ \ge\exp\!\left(\eta\frac{\sqrt m}{(\log m)^{J-1}}\right),
+ \qquad\eta=\eta(J,L,c,D)>0.
+\end{equation}
+No integrality of coefficients, affine balance, or numerical onset is assumed.
+\end{theorem}
+\begin{proof}
+Put $\ell_0=\max(2,\ceil{Lm})$ and $W=3J\ell_0$.
+Clip the covering intervals to their integer support, order them, and merge
+pieces whose gaps are at most $2\ell_0$, \emph{merging to a fixed point}.
+A group of $t$ original pieces has diameter at most $(3t-2)\ell_0$.
+Extend its right endpoint by $\ell_0$. The resulting $s\le J$ bands
+$[b_i,R_i]$ have widths in $[\ell_0,W]$, gaps greater than $\ell_0$,
+$b_1=a$, and $R_i\le E+\ell_0$.
+
+Use $v=A/(x+\gamma)$ from Lemma~\ref{lem:lift}. The nonanchor labels
+map into ordered reciprocal intervals $[\alpha_i,\beta_i]\subset(0,1)$,
+the first from $[a+1,R_1]$ and the others from $[b_i,R_i]$.
+Subtraction gives
+\[
+ \frac{1-\beta_1}{\beta_1-\alpha_1}\ge\frac1W,
+ \qquad \frac{1-\beta_i}{\beta_i-\alpha_i}\ge\frac2{3J}\quad(i>1).
+\]
+Let $A_-=\ceil{cm^2}+\gamma$, $X_+=\floor{Dm^3}+\ell_0+\gamma$,
+$\mathcal B=\ceil{4X_+^2/A_-+1}$, and
+$b=1+\lfloor\log_2\mathcal B\rfloor$. Every reciprocal interval has
+length at least $A_-/X_+^2$. Thus $\mathcal B=O(m^4)$, $b=O(\log m)$.
+For integer $\tau\ge1$ choose
+\begin{equation}\label{eq:degree-recurrence}
+ d_1=\ceil{\sqrt W}(\tau+1),\quad
+ d_i=2J\left(\tau+1+b\sum_{t<i}d_t\right),\quad
+ d_*=1+\sum_{i=1}^Jd_i.
+\end{equation}
+Writing $z_i(v)=(2v-\alpha_i-\beta_i)/(\beta_i-\alpha_i)$, take
+\[
+ g(v)=v\prod_{i=1}^s
+       \frac{T_{d_i}(z_i(v))}{T_{d_i}(z_i(1))}.
+\]
+It has $g(0)=0$, $g(1)=1$, degree at most $d_*$, and
+$\|g\|_{[0,1]}\le\mathcal B^{d_*}$, since
+$|T_d(y)|\le(2|y|+1)^d$. On its own band, the first factor is at most
+$2e^{-d_1/\sqrt W}$; each later factor is at most $2e^{-d_i/(2J)}$.
+The gap estimates give these exterior Chebyshev rates. Later factors are
+at most one on every earlier band, by monotonicity on $[1,\infty)$.
+On band $i$, the preceding factors cost at most
+$\mathcal B^{\sum_{t<i}d_t}\le e^{b\sum_{t<i}d_t}$, which
+\eqref{eq:degree-recurrence} pays. Thus $|g(v_e)|\le2^{-\tau}$ for
+every nonanchor support point. Solving the recurrence gives
+\begin{equation}\label{eq:J-cost}
+ d_*-1=(\tau+1)\left[
+ \ceil{\sqrt W}(1+2Jb)^{J-1}
+ +2J\sum_{k=0}^{J-2}(1+2Jb)^k\right].
+\end{equation}
+The empty sum is zero. In particular $d_*=O(\sqrt m(\tau+1)(\log m)^{J-1})$.
+
+Apply Lemma~\ref{lem:lift} with correction order $q=6d_*+6$ and
+$\Lambda_*=r(r^2-1)/(24A_-^2)=O(m^{-1})$. When $13d_*+12\le r-1$,
+its uniform error, using $\|g'\|\le4d_*^3\mathcal B^{d_*}$, is at most
+\[
+ \Delta\le16d_*^3(\mathcal B\Lambda_*^6)^{d_*}\Lambda_*^7.
+\]
+Take $\tau=\lfloor\kappa\sqrt m/(\log m)^{J-1}\rfloor$ for sufficiently
+small fixed $\kappa>0$. Then $d_*\le m/100$ eventually and
+$\mathcal B\Lambda_*^6=O(m^{-2})$; hence $\Delta\le2^{-\tau}$ eventually.
+The exact logarithmic test has anchor magnitude at least $1-2^{-\tau}$
+and all other support values at most $2^{1-\tau}$. Writing
+$V=\sum|h_e|/|h_a|$, annihilation gives
+$1-2^{-\tau}\le(V-1)2^{1-\tau}$, so $V\ge2^{\tau-1}+1/2$.
+This proves \eqref{eq:multiband} after reducing the constant $\eta$.
+All estimates are uniform in the band locations for the fixed promises.
+\end{proof}
+
+Theorem~\ref{thm:multiband} keeps $J$ fixed. \emph{Heuristic only:}
+the explicit recurrence suggests a growing-$J$ reach around
+$\log m/(4\log\log m)$; it is not a uniform growing-$J$ theorem.
+Products in a single short block have the classical Erd\H{o}s--Turk
+ancestor \cite{erdosturk} (for blocks of consecutive integers in general,
+see the survey \cite{shorey}); no priority claim for this combination is made.
+
+\begin{theorem}[Bounded-doubling cover]\label{thm:cover}
+Fix $c,D,C,K>0$. For every $m\ge m_0(c,D,C,K)$, with $m>D$, a nonempty
+integer set $U\subset[cm^2,Dm^3]$ satisfying $|U|\le Cm$ and
+$|U+U|\le K|U|$, and stopping for every row $(p,j)$ with $p>m$,
+$1\le j<m$, is covered by at most $J(c,D,C,K)$ ordinary intervals
+of diameter at most $B(c,D,C,K)m$.
+\end{theorem}
+A stopping set means that every row meeting it meets at least two labels.
+The proof requires full stopping closure, not just covered rows of one point.
+\begin{proof}
+Put $s=|U|$, $H=m-1$, and let $r(e)$ be the number of distinct primes
+$p>m$ meeting the block $e+1,\ldots,e+H$. Each is a unique large row.
+The factorial estimate in \eqref{eq:diagonal}, now deleting primes at most
+$m$, gives uniformly for $e\in[cm^2,Dm^3]$
+\begin{equation}\label{eq:cover-lower}
+ r(e)\ge\frac{H\log(e+1)-\log(H!)}{\log(e+H)}-\pi(m)
+ \ge(\tfrac12-o(1))m.
+\end{equation}
+Thus the number of required incidences is
+$I:=\sum_{e\in U}r(e)\ge(1/2-o(1))ms$.
+The difference inequality $|U-U|s\le|U+U|^2$ follows directly:
+choose $a_u-b_u=u$ for each difference and inject
+$(u,z)\mapsto(a_u+z,b_u+z)$ into $(U+U)^2$.
+For $m>D$ any nonzero difference has at most three prime factors greater
+than $m$. Therefore the pool $\mathcal P$ of such prime divisors has
+$R:=|\mathcal P|\le3K^2s=O(m)$. Full stopping ensures that it contains
+every large prime meeting $U$. Uniformly over these pools,
+\begin{equation}\label{eq:cover-pool}
+ \sum_{p\in\mathcal P}\frac1p=O_{K,C}(\log\log m/\log m)=o(1).
+\end{equation}
+Primes above $m\log m$ contribute at most $R/(m\log m)$; partial
+summation with $\pi(t)=O(t/\log t)$ bounds the remainder.
+
+We need a uniform incidence estimate in one progression direction.
+For integers $1\le X\le A_0m$, $1\le d\le Dm^3$, arbitrary offset $b_0$,
+let $n_p$ count $(t,j)$ with $0\le t<X$, $1\le j<m$, and
+$b_0+dt+j\equiv0\pmod p$. Then
+\begin{equation}\label{eq:rectangle}
+ \sum_{p\in\mathcal P}n_p
+ \le4Xm\sum_{p\in\mathcal P}\frac1p
+ +R\min(X,m/d)+O_{A_0,D}(R+\sqrt{RXm}+X).
+\end{equation}
+Here is a proof retaining the exact-zero contribution. In the determinant-$p$
+lattice $dv+u\equiv0\pmod p$, choose a shortest nonzero vector for
+$\max(|v|/X,|u|/m)$, of norm $\lambda_p$. It is primitive in the
+lattice and extends to a basis. Its determinant varies by at most
+$2\lambda_pXm$ across the rectangle, so there are at most
+$2\lambda_pXm/p+1$ parallel lines, with at most $1/\lambda_p+1$
+points each. If $n_p\ge2$, a difference gives $\lambda_p\le1$;
+in all cases $n_p\le4Xm/p+1/\lambda_p+1$.
+At most three primes in the pool divide $d$, contributing at most $3X$.
+For the others, a shortest vector satisfying $dv+u=0$ as an integer has
+$1/\lambda_p=\min(X,m/d)$. For all other chosen shortest vectors,
+put $q_p=1/\lambda_p$. If $q_p\ge t>\max(A_0+1,2)$, both coordinates
+are nonzero and satisfy $|v|\le X/t$, $|u|\le m/t$.
+There are at most $4Xm/t^2$ such pairs. Each nonzero integer $dv+u$
+has size at most $A_0Dm^4+m$ and hence only $O_{A_0,D}(1)$ prime
+divisors exceeding $m$. Consequently
+$\#\{p:q_p\ge t,\ dv+u\ne0\}\le\min(R,C_0Xm/t^2)$.
+Integrating this distribution gives
+$O_{A_0,D}(R+\sqrt{RXm})$, which proves \eqref{eq:rectangle}.
+Its offset $b_0$ is unrestricted.
+
+By the Green--Ruzsa theorem \cite[Theorem 1.1]{greenruzsa}, $U$ lies in
+a proper generalized arithmetic progression
+$P=\{b_0+\sum_{i=1}^q d_it_i:0\le t_i<L_i\}$ of fixed rank
+$q\le q(K)$ and parameter volume $V=\prod_iL_i\le F(K)s$.
+The finite subgroup is trivial in $\Z$; properness makes distinct
+parameter tuples distinct integers. Omit directions of length one and
+reverse signs so $d_i>0$. If $L_i>F(K)$, there are $V/L_i<s$ fibers,
+so one contains two actual points of $U$; hence $d_i\le Dm^3$.
+For such a direction put $L=L_i$, $d=d_i$. Sum
+\eqref{eq:rectangle} over its $V/L$ fibers; every required incidence
+is included, even if the progression contains unused points far outside
+the window. Since $L\le F(K)Cm$, division by $ms$ gives
+\[
+ \frac I{ms}\le o(1)+C_1\left(L^{-1/2}+L^{-1}
+                          +\min\{1,m/(dL)\}\right).
+\]
+The reciprocal term uses \eqref{eq:cover-pool}; the constants depend
+only on the fixed promises. Choose fixed $L_0>F(K)$ large enough to
+make the first two terms small. The lower bound \eqref{eq:cover-lower}
+forces $d_iL_i\le B_0m$ in each direction with $L_i\ge L_0$, once
+$m$ is sufficiently large. Fixing all shorter directions partitions
+the progression into at most $L_0^{q(K)}$ pieces, each of diameter at
+most $q(K)B_0m$. In each occupied piece take the interval between its
+least and greatest actual point of $U$. These intervals prove the cover.
+\end{proof}
+
+A full collision has the stopping property. Corollary~\ref{cor:structure}
+provides $a\ge c(D)m^2$, $N\le M(D)m$, and $|h_a|\ge1$.
+The fixed cover and Theorem~\ref{thm:multiband} would force a mass ratio
+larger than $M(D)m$. Therefore, for every fixed $D,K>0$, no reduced
+collision of weight at most $Dm^3$ has $|U+U|\le K|U|$ eventually.
+This excludes a class of full collisions; it does not exclude all
+bounded-doubling stopping sets.
+
+\begin{remark}[Real-log barrier]\label{rem:barrier}
+For each fixed $\sigma>0$ and every sufficiently large
+$m\ge m_0(\sigma)$, there is an exact real vector on exactly $m+2$
+integer labels in
+\[
+ [a,a+W],\qquad a=m^2,\qquad W=\ceil{\sigma m^2/\log m},
+\]
+with $h_a=1$, both affine balances, all logarithmic balances
+\eqref{eq:logs}, and $\sum|h_e|\le m^{3/\sigma}$.
+Tiling the containing interval covers its support by at most
+$\ceil{W/m}+1=(\sigma+o(1))m/\log m$ intervals of diameter $m$.
+For $\sigma>3$ the normalized mass is $o(m)$, so a placement-uniform
+mass theorem using only those log and affine equations cannot extend
+beyond this scale. The construction and its mass bound are proved in
+Theorem~6.3, Section~6.2, of the companion manuscript
+\texttt{anc/full\_manuscript\_v16.pdf} \cite{ancillary}; this paper does not
+prove that result and uses it for no theorem. The companion's
+Proposition~G.2 also shows that the rows $p>2m$, with the ones row, force
+\[
+ \frac{N}{|h_a|}\ge
+ \left(1-\frac3{\log m}-O_\sigma\!\left(\frac1{\log^2m}\right)\right)m
+\]
+on this window. Thus for $\sigma>3$ these vectors are not integer collisions
+and fail those valuation rows; the theorem does not assert a minimum covering
+number.
+\end{remark}
+
+\subsection{A fixed multiplicative window}
+\begin{proposition}[Near-window test]\label{prop:N}
+Let a nonzero finitely supported real $h$ on positive integer labels
+annihilate the logarithms through even $r=2\lfloor(m-1)/2\rfloor$.
+Put $a=\min\supp h$, $A=a+(r+1)/2$, $v_e=A/(e+(r+1)/2)$,
+and $\Lambda=r(r^2-1)/(24A^2)<1$. Fix $\varepsilon>0$, and let
+$\mathcal N=\{e>a:e\in\supp h,\ v_e>(1+\varepsilon)^{-1}\}$,
+$k=|\mathcal N|$, and $\Pi=\prod_{e\in\mathcal N}(1-v_e)^{-1}$.
+For integers $d,q\ge0$, if $n=1+k+d$, $n+2q\le r-1$, and
+$\Delta=2n^2\Pi\Lambda^{q+1}/((q+1)!(1-\Lambda)^2)<1$, then
+\begin{equation}\label{eq:N}
+ \frac{\sum_{e\ne a}|h_e|}{|h_a|}
+ \ge\frac{1-\Delta}{\Pi/T_d(1+2\varepsilon)+\Delta}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+With $\beta=(1+\varepsilon)^{-1}$ use
+\[
+ g(v)=v\prod_{e\in\mathcal N}\frac{v-v_e}{1-v_e}\,
+      \frac{T_d(2v/\beta-1)}{T_d(1+2\varepsilon)}.
+\]
+It equals one at the anchor, vanishes at the $k$ near nodes, has norm
+at most $\Pi$ on $[0,1]$, and norm at most $\Pi/T_d(1+2\varepsilon)$
+on $[0,\beta]$. Lemma~\ref{lem:lift} gives the stated error; exact
+annihilation and the triangle inequality give \eqref{eq:N}.
+\end{proof}
+For reduced collisions of weight $S\le Dm^3$, Proposition~\ref{prop:N}
+gives at least $(\theta/2-o(1))m/\log m$ labels in
+$(a,(1+\varepsilon)A-(r+1)/2)$, where
+$\theta=\acosh(1+2\varepsilon)$ and $\varepsilon\in(0,1]$ is fixed.
+These labels may have either sign. Here is the uniform argument: if
+$k\le(\theta/2-\delta)m/\log m$, choose
+$q=2k+\ceil{\sqrt m}$ and $d=r-2-2q-k$. Distinct positive integer
+offsets give their product at least $k!$, so
+$\log\Pi\le k(3\log m-\log k+O(1))\le(\theta-2\delta+o(1))m$.
+Since $\Lambda=O_D(m^{-1})$, the factorial in $\Delta$ gives
+\[
+ \log\Delta\le k\log m-3k\log k-\sqrt m\log m+O_D(k+\sqrt m).
+\]
+For $k\le\sqrt m$, the positive part is at most $3e^{-1}m^{1/3}$;
+for larger $k$ it is at most $-k\log m/2$. Thus
+$\Delta\le e^{-c\sqrt m\log m}$ uniformly. Also
+$\Pi/T_d(1+2\varepsilon)\le2e^{-(2\delta-o(1))m}$.
+Equation~\eqref{eq:N} contradicts the structural mass $O_D(m)$.
+Thus the smaller correction order and the factorial $k!$ give the stated
+coefficient $\theta/2$.
+If $a\le c_1m^2$ as in a near-cubic collision, replace
+$3\log m$ by $2\log m$; the same calculation improves the count to
+$(\theta-o(1))m/\log m$. This stronger variant is eventual and has
+no numerical onset. None of these counts bounds distant clusters.
+
+\section{Finite collisions and prime gaps}\label{sec:finite}
+\paragraph{Verification and ancillary files.}
+For Proposition~\ref{prop:effective}, the $138$-row chain table is
+\path{anc/chain_table_v16.pdf}, with the same rows in
+\path{anc/chain_table_v16.csv}, and the chain certificate is
+\path{anc/cubic_chain_m187081.json};
+\path{anc/code/cubic_finite_chain.py} recomputes the chain inequalities.
+For Lemma~\ref{lem:scalar}, \path{anc/scalar_cells.json} is recomputed by
+\path{anc/code/verify_scalar_cells.py}. The lower-bound certificates
+\path{anc/certificates/c4_T120.json},
+\path{anc/certificates/c5_T300.json}, and
+\path{anc/certificates/c5_T789.json.gz} are checked in exact arithmetic by
+\path{anc/verify_collision_cert.py}. The upper witnesses
+\path{anc/certificates/c5_upper_witness_790.json},
+\path{anc/certificates/c6_upper_witness_3509.json},
+\path{anc/certificates/c7_upper_witness_20060.json}, and
+\path{anc/certificates/c8_upper_witness_163751.json} are checked by
+\path{anc/code/verify_finite_witnesses.py}. The branch manifests
+\path{anc/certificates/c6_T2250_branch.json} and
+\path{anc/certificates/c7_T5025_branch.json} are checked by
+\path{anc/verify_branch_cert.py} from their $21$ components in the
+\path{anc/components/} directory \cite{ancillary-deposit}. These checkers recompute the
+stated mathematical equalities and inequalities; by contrast,
+\path{anc/replay.py} checks integrity and transcription only
+\cite{ancillary}.
+
+Table~\ref{tab:finite} records the finite values and bounds. The evidence
+for each lower bound is indicated separately from its integer upper witness;
+the exact record, certificate identifiers, and availability are collected in
+\texttt{anc/finite\_record.json} \cite{ancillary}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rcl}
+\toprule
+$m$ & Value or interval & Lower-bound evidence\\
+\midrule
+1 & $C(1)=4$ & Exhaustive partitions\\
+2 & $C(2)=11$ & Exhaustive partitions\\
+3 & $C(3)=39$ & Exhaustive partitions\\
+4 & $C(4)=121$ & Exact exclusion at $T=120$\\
+5 & $C(5)=790$ & Exact exclusion at $T=789$\\
+6 & $2251\le C(6)\le3509$ & Certified branch chain at $T=2250$\textsuperscript{a}\\
+7 & $5026\le C(7)\le20060$ & Certified branch chain at $T=5025$\textsuperscript{a}\\
+8 & $5026\le C(8)\le163751$ & Monotonicity from $C(7)$\textsuperscript{a}\\
+\bottomrule
+\end{tabular}
+\caption{Finite values and intervals. Witnesses through depth four are
+printed below; the depth-five through depth-eight upper witnesses are
+supplied in \texttt{anc/certificates/}.}
+\label{tab:finite}
+\par\smallskip
+\begin{minipage}{0.96\linewidth}\footnotesize
+\textsuperscript{a}The complete chains for the depth-six and depth-seven
+lower bounds replay from $21$ hash-pinned components in
+\path{anc/components/} \cite{ancillary-deposit}. The depth-eight lower bound
+is inherited from $C(7)$ by monotonicity.
+\end{minipage}
+\end{table}
+
+For $m=1,2,3,4$ the pairs are respectively
+$(1,3),\allowbreak(2,2)$;
+$(1,5,5),\allowbreak(2,2,7)$;
+$(1,4,5,6,23),\allowbreak(2,2,3,13,19)$; and
+$(7,7,20,33,54),\allowbreak(6,9,16,43,47)$.
+The last difference is $-36(X-1)(X-2)(X-3)$.
+The depth-five witness has length 17 and weight 790; the quotient in
+\eqref{eq:length} has degree 11 and content 2. It is supplied in
+\texttt{anc/certificates/c5\_upper\_witness\_790.json}.
+The weight-3509 witness has length 31, 52 distinct support labels,
+largest label 777, multiplicities at most 3, quotient degree 24 and
+content 2. The weight-20060 witness has length 97, 154 distinct support
+labels, largest label 1339, multiplicities at most 4, quotient degree
+89 and content 1. The weight-163751 witness has length 506, 438 distinct
+support labels, largest label 1648, multiplicities at most 19, quotient
+degree 497 and content 1.
+
+The files \path{c6_upper_witness_3509.json},
+\path{c7_upper_witness_20060.json}, and
+\path{c8_upper_witness_163751.json} in \texttt{anc/certificates/}
+give these three patterns. The witness and lower-bound manifest hashes
+are recorded in \texttt{anc/certificate\_index.json} and
+\texttt{anc/SHA256SUMS} \cite{ancillary}.
+
+\subsection{What the certificates exclude}
+By \eqref{eq:exclusion} the domain is all columns $1\le e\le T-m$
+with integer $h$, $Mh=0$, and $\sum e|h_e|\le2T$.
+If $L>0$, a row multiplier $y$, and an active coordinate $q$ satisfy
+\begin{equation}\label{eq:dual}
+ 2T\bigl|(y^{\mathsf T}M)_e+L\mathbf1_{e=q}\bigr|<Le
+ \quad\text{on every active column},
+\end{equation}
+dotting with $h$ yields $L|h_q|<L$, so $h_q=0$.
+This is a strict integer conclusion, not a rounded numerical objective.
+More generally, after fixing integer forms $c_i h=a_i$, a bound
+$\sigma c_kh\le b$, with $\sigma\in\{-1,1\}$ and $b\in\Z$, is
+certified by choosing $D'>0$ and multipliers with
+\[
+ f=D'\sigma c_k-\sum_i\mu_ic_i+\sum_r y_rM_r,\quad
+ \beta=D'(b+1)-\sum_i\mu_i a_i>0,\quad
+ 2T|f_e|<\beta e.
+\]
+The same dot product gives $\sigma c_kh<b+1$, hence the integer bound.
+Branches must exhaust every remaining integer value; zero branches close
+by exact full column rank. A nonzero minor modulo a checked prime is a
+nonzero integer minor. The branch-and-bound part follows the exact
+verification approach for integer programs of \cite{cheung}; the rank and
+modular-minor steps are elementary.
+
+At depth six and budget $T=2250$, the certificate uses 239 anchor trees
+with 37,433 nodes and 18,836 closed leaves, compressions through
+434, 407, and 405 columns, and a final full-rank matrix on 204 columns.
+At depth seven and budget $T=5025$, a 4563-step coordinate cascade leaves
+455 columns; 133 anchor trees have 3421 used nodes and 1777 closed leaves,
+with compressions to 451 and 368 columns and a final full-rank matrix on
+290 columns. The complete chains give the two certified lower endpoints
+in Table~\ref{tab:finite}. The directory \texttt{anc/certificates/}
+contains the manifests \texttt{c6\_T2250\_branch.json} and
+\texttt{c7\_T5025\_branch.json}, which pin each proof piece by hash.
+Together the manifests specify $21$ components, in the layouts
+\texttt{components/c6\_T2250/} and \texttt{components/c7\_T5025/}.
+The accompanying \texttt{anc/} directory includes all the components
+needed to replay both chains \cite{ancillary-deposit}.
+
+\paragraph{Additional replay commands.}
+The optional command \texttt{python3 -I -B}
+\path{code/verify_scalar_cells.py} \texttt{-{}-out}
+\path{/tmp/scalar_cells.json} regenerates the outward-rounded scalar
+file, and \texttt{python3 -I -B} \path{code/cubic_finite_chain.py}
+\texttt{verify} \path{cubic_chain_m187081.json} checks the chain inequalities.
+The separate \texttt{code/verify\_finite\_witnesses.py} checker verifies
+the supplied depth-five through depth-eight integer upper witnesses.
+The ancillary README specifies the commands and the scope of each
+arithmetic check. All verification
+code uses the Python standard library; numerical search is unnecessary
+for these checks \cite{ancillary}.
+
+\subsection{Prime gaps and a conditional moment bound}
+Let $p^+$ denote the next prime and
+$G(m)=\min\{p\text{ prime}:p^+-p\ge m\}$. The maximum support point
+$E$ of a reduced collision cannot have a prime in $(E,E+m-1]$: its
+shift row would be a singleton. If $p$ is the largest prime at most $E$,
+then $p^+\ge E+m$, so
+\begin{equation}\label{eq:prime-gap}
+ C(m)\ge G(m)+m.
+\end{equation}
+The case $m=1$ follows directly from $C(1)=4$ and $G(1)=2$.
+Published complete gap records through $4\cdot10^{18}$ \cite{oshp} give
+\[
+ C(155)\ge17051862,\qquad C(1000)\ge1693182318747371,
+ \qquad C(m)>4\cdot10^{18}\ (m\ge1477).
+\]
+
+
+\begin{remark}[Conditional consequence of a uniform gap bound]\label{rem:conditional-gap}
+Suppose every sufficiently large prime $p$ satisfies
+$p^+-p\le A p^\theta$ for constants $A>0$ and $0<\theta<1/3$.
+For large $m$, the prime $p=G(m)$ then has
+$m\le A p^\theta$. Equation~\eqref{eq:prime-gap} gives
+\[
+ C(m)\ge (m/A)^{1/\theta}+m,
+ \qquad C(m)/m^3\longrightarrow\infty.
+\]
+The standard gap bound $p^+-p=O(\sqrt p\log p)$ under the Riemann
+hypothesis \cite[Corollary~4]{carneiro_milinovich_soundararajan} does not
+give a uniform exponent $\theta<1/3$, so it does not yield supercubic
+growth through this argument.
+\end{remark}
+
+For an \emph{integer} $q>3$, the one-sided hypothesis
+\begin{equation}\label{eq:Hq}
+ H_q(A,X_0):\quad\sum_{p^+\le X}(p^+-p)^q
+ \le AX(\log X)^{q-1}\qquad(X\ge X_0)
+\end{equation}
+is a form of the published, empirically supported moment conjecture
+\cite[Section 2.3]{oshp}. The fourth moment is the clearest case here;
+only the second-moment formulation has the classical status.
+Bertrand's postulate gives
+$(p^+-p)^q\le2Ap(\log(2p))^{q-1}$ for large $p$.
+At $p=G(m)$, either $p\ge m^q$ or
+$\log(2p)\le(q+1)\log m$. In both cases \eqref{eq:prime-gap} implies
+\begin{equation}\label{eq:moment-conclusion}
+ C(m)\gg_{q,A,X_0}m^q/(\log m)^{q-1}.
+\end{equation}
+The same implication holds if \eqref{eq:Hq} is separately assumed for
+noninteger real $q>3$; no published-conjecture attribution for every such
+order is intended. For a specified $D$, the conditional finite test is
+$2Dm^3\ge X_0$ and
+$m^{q-3}>2AD(\log(2Dm^3))^{q-1}$: the gap forced by a hypothetical
+$S\le Dm^3$ would lie below $2Dm^3$ and violate \eqref{eq:Hq}.
+The moment assumption implies gaps $o(p^{1/3})$; this is the inverse-gap
+mechanism already present in \eqref{eq:prime-gap}, with no role in the
+unconditional cubic proof. The Riemann hypothesis is not assumed in any
+unconditional result here; the conditional conclusion
+\eqref{eq:moment-conclusion} uses $H_q$ explicitly, and no implication from
+RH to $H_q$ is asserted.
+
+\section{The exponential upper bound}\label{sec:upper}
+\begin{theorem}\label{thm:upper}
+Every depth admits a collision, and
+$\log C(m)\le2m+O(\sqrt m)$ as $m\to\infty$.
+\end{theorem}
+\begin{proof}
+Let $\ell_i$ be the sum of row $i$ of $M=M_{m,E}$, and let $R$ be its
+number of rows. If an integer $H\ge1$ satisfies
+\begin{equation}\label{eq:box}
+ (H+1)^E>\prod_i(H\ell_i+1),
+\end{equation}
+two vectors in $\{0,\ldots,H\}^E$ have the same image under $M$.
+Their nonzero difference is an integer kernel with
+$S\le HE(E+1)/4$. For the affine rows $\ell_i=E,E(E+1)/2$;
+for a prime row,
+$\ell_{p,j}=\nu_p((E+j)!)-\nu_p(j!)\le(E+j)/(p-1)$.
+With $X=E+m-1$, elementary algebra gives $\ell_{p,j}+1\le3X/p$,
+and hence
+\begin{equation}\label{eq:row-estimates}
+ R\le2+(m-1)\pi(X),\qquad
+ \sum_i\log(\ell_i+1)
+ \le O(\log X)+(m-1)\sum_{p\le X}\log(3X/p).
+\end{equation}
+Partial summation makes the last prime sum $O(X/\log X)$.
+The one-sided Rosser--Schoenfeld estimate
+\begin{equation}\label{eq:pi}
+ \pi(x)<\frac{x}{\log x}\left(1+\frac{3}{2\log x}\right)
+ \qquad(x>1)
+\end{equation}
+is sufficient \cite[Theorem 1, equation (3.2)]{rosser}; its leading
+coefficient one is essential for the final coefficient two.
+
+Set $\delta=m^{-1/2}$ and
+$E=\ceil{\exp((1+\delta)(m-1))}$. Since $X/E=1+o(1/m)$,
+\eqref{eq:row-estimates}--\eqref{eq:pi} give
+$R/E\le1/(1+\delta)+O(1/m)$ and $E-R\gg\delta E$.
+They also give $\sum_i\log(\ell_i+1)=O(E)$.
+The elementary inequality $H\ell_i+1\le(H+1)(\ell_i+1)$ makes
+\eqref{eq:box} follow from
+$(E-R)\log(H+1)>\sum_i\log(\ell_i+1)$.
+Choose $\log(H+1)=A/\delta+O(1)$ with a sufficiently large fixed $A$.
+The resulting collision has
+$\log C(m)\le2\log E+\log H+O(1)\le2m+O(\sqrt m)$.
+For each smaller fixed $m$, sufficiently large $E$ has more columns
+than rows; clear denominators in a rational kernel vector. Thus all
+depths admit a collision.
+\end{proof}
+
+\section{Residual rank and the open target}\label{sec:open}
+Fix $c,D>0$, let $I=[\ceil{cm^2},\floor{Dm^3}]\cap\Z$, and put
+$B=\{e\in I:(e,e+m-1]\text{ has no prime}\}$.
+For each $e\notin B$ select a prime $p_e=e+j_e$. Its row has a unit
+entry at $e$, zero below $e$, and other entries only at $t>2e$.
+These rows form a unit upper-triangular system, giving an integer
+reconstruction $h=Tz$ from the seed coordinates $z=h|_B$, where
+$T:\mathbb Z^B\to\mathbb Z^I$. Let $M_{\rm rem}$ be the submatrix formed
+from the original rows after deleting the selected pivot rows. Elimination yields
+\begin{equation}\label{eq:residual}
+ \rank(M|_I)=|I|-|B|+\rank(M_{\rm rem}T),\qquad
+ \dim\ker(M|_I)\le|B|.
+\end{equation}
+Every contributing prime gap has length at least $m-1$ and contributes at
+most its length. With $X=Dm^3$, include the gap crossing the boundary by
+Bertrand's postulate and use Stadlmann's unconditional mean-square estimate
+\cite[Theorem 1]{stadlmann},
+$\sum_{p^+\le X}(p^+-p)^2\ll_\varepsilon X^{1.23+\varepsilon}$.
+It gives
+\begin{equation}\label{eq:dimension}
+ |B|\le\frac1{m-1}\sum_{p^+\le2X}(p^+-p)^2
+ \ll_{D,\varepsilon}m^{2.69+\varepsilon}.
+\end{equation}
+This estimate does not assert full residual rank or bound the weight of
+an integer kernel. Finite large-row onsets and stopping-set minima are
+recorded only in the companion full manuscript.
+
+For each fixed $D>0$, choose $c=c(D)$ from
+Corollary~\ref{cor:structure}, applied with $\max(1,D)$. In this window
+the following are open sufficient routes, all quantified for sufficiently
+large $m$:
+Table~\ref{tab:targets} states the row families and implications explicitly.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.42in}p{4.35in}p{1.35in}@{}}
+\toprule
+Target & Assertion on $[cm^2,Dm^3]$ & Consequence\\
+\midrule
+T1 & No stopping set for all prime rows exists. & T2 and T3$'$\\[3pt]
+T2 & The full collision matrix has full column rank, equivalently
+$M_{\rm rem}T$ has full column rank on $B$. & T3\\[3pt]
+T3 & For every fixed $\Lambda$, no nonzero integer kernel has
+$N\le\Lambda m$ and $\mu\le\Lambda$. & $C(m)>Dm^3$\\[3pt]
+T3$'$ & For every fixed $C$, no all-prime stopping set has at most $Cm$ points.
+& T3\\[3pt]
+T4 & For every fixed $C$, every large-row stopping set of at most $Cm$ points
+has a cover by at most $J$ intervals of diameter $Lm$, with $J,L$
+depending only on $C$.
+& $C(m)>Dm^3$\\
+\bottomrule
+\end{tabular}
+\caption{Open sufficient routes for fixed $D$ and $c=c(D)$ from
+Corollary~\ref{cor:structure}. The implications use the indicated row families.}
+\label{tab:targets}
+\end{table}
+T3 for \emph{every} fixed $D$ gives $C(m)/m^3\to\infty$.
+
+The vacuous implication T3$'\Rightarrow$T4 requires the large-row version
+of T3$'$; the stated all-prime version gives only its all-prime cover
+analogue. T4 suffices for collisions because their supports stop every
+large row and their normalized mass is structurally $O_D(m)$.
+
+For $p>m$, any two labels in this window share at most three large rows
+when $m>D$, since four distinct primes larger than $m$ cannot all divide
+a difference of magnitude at most $Dm^3$. Such linear reuse counts do
+not yet force superlinear support. The full collision problem also uses
+opposite signs, small-prime rows, the weight budget, integer multiplicities,
+and \eqref{eq:opposite}. A failure for stopping sets or real logs need not
+be a failure for full collisions.
+
+The short-interval large-prime-factor literature does not presently close
+this gap. Jutila's part-II theorem \cite{jutila}, as recorded by
+Sander \cite{sander}, concerns
+$k^{3/2}\le u\le k^{c'\sqrt{\log k}/\log\log k}$ and gives
+$P^+(n)>k^{1+c(\log k/\log u)^2}$ for some $n\in(u,u+k]$.
+Sander extends the height to
+$k^{\delta\sqrt{\log k/\log\log k}}$.\footnote{The Jutila theorem
+statement is attributed here through Sander's account.}
+The factorial-deletion step has a classical ancestor in
+Ramachandra--Shorey--Tijdeman \cite{rst}, whose much larger height
+hypotheses do not cover the full cubic window.
+
+\begin{conjecture}\label{conj:exponential}
+There is $c_*>0$ such that $C(m)\ge e^{c_*m}$ eventually.
+Equivalently, by Theorem~\ref{thm:upper}, $\log C(m)=\Theta(m)$.
+\end{conjecture}
+Even supercubic growth remains open. Rank is a sufficient route; excluding
+only the structurally bounded integer vectors is enough.
+
+\section*{Use of artificial intelligence}
+OpenAI's ChatGPT and Anthropic's Claude assisted throughout the research and
+writing of this paper, including the formulation of conjectures, development
+and review of proofs, computational searches, verification code, and
+literature searches. Their contributions to drafting and revision extend
+to all sections, including the abstract, proofs, tables, and references.
+OpenAI's Codex also assisted with preparing the release and replaying
+the computations.
+
+\input{main.bbl}
+\end{document}

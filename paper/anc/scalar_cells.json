@@ -1,0 +1,1019 @@
+{
+  "status": "PASS",
+  "claim": "sup_{0<t<=1/5} (2/(5t))*Phi(t) < 99/100",
+  "method": "outward 320-bit integer intervals; spherical-Bessel Taylor series in x^2",
+  "terms": 101,
+  "series_tail_upper": "1/1000000000000000000000000000000000000000000000000000000000000000000000",
+  "series_tail_check": true,
+  "finite_cells": 200,
+  "terms_per_cell": 128,
+  "kernel_evaluations": 25600,
+  "global_small_interval_upper": "129/200",
+  "lipschitz_bound": "169",
+  "midpoint_radius": "1/4000",
+  "tail_upper_for_Phi_over_t": "11529/819200",
+  "maximum_cell_upper": "983856135437/1000000000000",
+  "cells": [
+    {
+      "cell": 0,
+      "midpoint": "401/4000",
+      "certified_upper": "231255616543/500000000000"
+    },
+    {
+      "cell": 1,
+      "midpoint": "403/4000",
+      "certified_upper": "466364969139/1000000000000"
+    },
+    {
+      "cell": 2,
+      "midpoint": "81/800",
+      "certified_upper": "470204574873/1000000000000"
+    },
+    {
+      "cell": 3,
+      "midpoint": "407/4000",
+      "certified_upper": "474029811829/1000000000000"
+    },
+    {
+      "cell": 4,
+      "midpoint": "409/4000",
+      "certified_upper": "477840481529/1000000000000"
+    },
+    {
+      "cell": 5,
+      "midpoint": "411/4000",
+      "certified_upper": "481636427123/1000000000000"
+    },
+    {
+      "cell": 6,
+      "midpoint": "413/4000",
+      "certified_upper": "242708766931/500000000000"
+    },
+    {
+      "cell": 7,
+      "midpoint": "83/800",
+      "certified_upper": "244591864241/500000000000"
+    },
+    {
+      "cell": 8,
+      "midpoint": "417/4000",
+      "certified_upper": "246467488777/500000000000"
+    },
+    {
+      "cell": 9,
+      "midpoint": "419/4000",
+      "certified_upper": "12416782123/25000000000"
+    },
+    {
+      "cell": 10,
+      "midpoint": "421/4000",
+      "certified_upper": "62549086043/125000000000"
+    },
+    {
+      "cell": 11,
+      "midpoint": "423/4000",
+      "certified_upper": "504099255513/1000000000000"
+    },
+    {
+      "cell": 12,
+      "midpoint": "17/160",
+      "certified_upper": "507791079533/1000000000000"
+    },
+    {
+      "cell": 13,
+      "midpoint": "427/4000",
+      "certified_upper": "511468274079/1000000000000"
+    },
+    {
+      "cell": 14,
+      "midpoint": "429/4000",
+      "certified_upper": "10302619367/20000000000"
+    },
+    {
+      "cell": 15,
+      "midpoint": "431/4000",
+      "certified_upper": "518779301961/1000000000000"
+    },
+    {
+      "cell": 16,
+      "midpoint": "433/4000",
+      "certified_upper": "261206709961/500000000000"
+    },
+    {
+      "cell": 17,
+      "midpoint": "87/800",
+      "certified_upper": "263016733909/500000000000"
+    },
+    {
+      "cell": 18,
+      "midpoint": "437/4000",
+      "certified_upper": "529639587309/1000000000000"
+    },
+    {
+      "cell": 19,
+      "midpoint": "439/4000",
+      "certified_upper": "66653989003/125000000000"
+    },
+    {
+      "cell": 20,
+      "midpoint": "441/4000",
+      "certified_upper": "33550660247/62500000000"
+    },
+    {
+      "cell": 21,
+      "midpoint": "443/4000",
+      "certified_upper": "13509391259/25000000000"
+    },
+    {
+      "cell": 22,
+      "midpoint": "89/800",
+      "certified_upper": "543927261303/1000000000000"
+    },
+    {
+      "cell": 23,
+      "midpoint": "447/4000",
+      "certified_upper": "547465467727/1000000000000"
+    },
+    {
+      "cell": 24,
+      "midpoint": "449/4000",
+      "certified_upper": "110198064039/200000000000"
+    },
+    {
+      "cell": 25,
+      "midpoint": "451/4000",
+      "certified_upper": "277250924101/500000000000"
+    },
+    {
+      "cell": 26,
+      "midpoint": "453/4000",
+      "certified_upper": "558000060087/1000000000000"
+    },
+    {
+      "cell": 27,
+      "midpoint": "91/800",
+      "certified_upper": "561484943471/1000000000000"
+    },
+    {
+      "cell": 28,
+      "midpoint": "457/4000",
+      "certified_upper": "28247823311/50000000000"
+    },
+    {
+      "cell": 29,
+      "midpoint": "459/4000",
+      "certified_upper": "568414577839/1000000000000"
+    },
+    {
+      "cell": 30,
+      "midpoint": "461/4000",
+      "certified_upper": "571859211267/1000000000000"
+    },
+    {
+      "cell": 31,
+      "midpoint": "463/4000",
+      "certified_upper": "287645142497/500000000000"
+    },
+    {
+      "cell": 32,
+      "midpoint": "93/800",
+      "certified_upper": "578707705447/1000000000000"
+    },
+    {
+      "cell": 33,
+      "midpoint": "467/4000",
+      "certified_upper": "116422273911/200000000000"
+    },
+    {
+      "cell": 34,
+      "midpoint": "469/4000",
+      "certified_upper": "585501167457/1000000000000"
+    },
+    {
+      "cell": 35,
+      "midpoint": "471/4000",
+      "certified_upper": "588876985257/1000000000000"
+    },
+    {
+      "cell": 36,
+      "midpoint": "473/4000",
+      "certified_upper": "59223870779/100000000000"
+    },
+    {
+      "cell": 37,
+      "midpoint": "19/160",
+      "certified_upper": "297793110661/500000000000"
+    },
+    {
+      "cell": 38,
+      "midpoint": "477/4000",
+      "certified_upper": "598919416147/1000000000000"
+    },
+    {
+      "cell": 39,
+      "midpoint": "479/4000",
+      "certified_upper": "30111909451/50000000000"
+    },
+    {
+      "cell": 40,
+      "midpoint": "481/4000",
+      "certified_upper": "3027712227/5000000000"
+    },
+    {
+      "cell": 41,
+      "midpoint": "483/4000",
+      "certified_upper": "304416050729/500000000000"
+    },
+    {
+      "cell": 42,
+      "midpoint": "97/800",
+      "certified_upper": "612107085827/1000000000000"
+    },
+    {
+      "cell": 43,
+      "midpoint": "487/4000",
+      "certified_upper": "615367341079/1000000000000"
+    },
+    {
+      "cell": 44,
+      "midpoint": "489/4000",
+      "certified_upper": "77326603113/125000000000"
+    },
+    {
+      "cell": 45,
+      "midpoint": "491/4000",
+      "certified_upper": "621843511/1000000000"
+    },
+    {
+      "cell": 46,
+      "midpoint": "493/4000",
+      "certified_upper": "625059389653/1000000000000"
+    },
+    {
+      "cell": 47,
+      "midpoint": "99/800",
+      "certified_upper": "628260468029/1000000000000"
+    },
+    {
+      "cell": 48,
+      "midpoint": "497/4000",
+      "certified_upper": "78930846273/125000000000"
+    },
+    {
+      "cell": 49,
+      "midpoint": "499/4000",
+      "certified_upper": "634618336793/1000000000000"
+    },
+    {
+      "cell": 50,
+      "midpoint": "501/4000",
+      "certified_upper": "318887612317/500000000000"
+    },
+    {
+      "cell": 51,
+      "midpoint": "503/4000",
+      "certified_upper": "320458752921/500000000000"
+    },
+    {
+      "cell": 52,
+      "midpoint": "101/800",
+      "certified_upper": "161011316737/250000000000"
+    },
+    {
+      "cell": 53,
+      "midpoint": "507/4000",
+      "certified_upper": "647158607743/1000000000000"
+    },
+    {
+      "cell": 54,
+      "midpoint": "509/4000",
+      "certified_upper": "162564409997/250000000000"
+    },
+    {
+      "cell": 55,
+      "midpoint": "511/4000",
+      "certified_upper": "326671242997/500000000000"
+    },
+    {
+      "cell": 56,
+      "midpoint": "513/4000",
+      "certified_upper": "656413277111/1000000000000"
+    },
+    {
+      "cell": 57,
+      "midpoint": "103/800",
+      "certified_upper": "659470152147/1000000000000"
+    },
+    {
+      "cell": 58,
+      "midpoint": "517/4000",
+      "certified_upper": "331256627871/500000000000"
+    },
+    {
+      "cell": 59,
+      "midpoint": "519/4000",
+      "certified_upper": "332771368369/500000000000"
+    },
+    {
+      "cell": 60,
+      "midpoint": "521/4000",
+      "certified_upper": "83569843319/125000000000"
+    },
+    {
+      "cell": 61,
+      "midpoint": "523/4000",
+      "certified_upper": "167890359397/250000000000"
+    },
+    {
+      "cell": 62,
+      "midpoint": "21/160",
+      "certified_upper": "168637740427/250000000000"
+    },
+    {
+      "cell": 63,
+      "midpoint": "527/4000",
+      "certified_upper": "677527468777/1000000000000"
+    },
+    {
+      "cell": 64,
+      "midpoint": "529/4000",
+      "certified_upper": "6804911053/10000000000"
+    },
+    {
+      "cell": 65,
+      "midpoint": "531/4000",
+      "certified_upper": "683442013171/1000000000000"
+    },
+    {
+      "cell": 66,
+      "midpoint": "533/4000",
+      "certified_upper": "686380328541/1000000000000"
+    },
+    {
+      "cell": 67,
+      "midpoint": "107/800",
+      "certified_upper": "689306180819/1000000000000"
+    },
+    {
+      "cell": 68,
+      "midpoint": "537/4000",
+      "certified_upper": "173054922951/250000000000"
+    },
+    {
+      "cell": 69,
+      "midpoint": "539/4000",
+      "certified_upper": "173780243741/250000000000"
+    },
+    {
+      "cell": 70,
+      "midpoint": "541/4000",
+      "certified_upper": "43625633429/62500000000"
+    },
+    {
+      "cell": 71,
+      "midpoint": "543/4000",
+      "certified_upper": "700887266731/1000000000000"
+    },
+    {
+      "cell": 72,
+      "midpoint": "109/800",
+      "certified_upper": "351876228083/500000000000"
+    },
+    {
+      "cell": 73,
+      "midpoint": "547/4000",
+      "certified_upper": "141321155801/200000000000"
+    },
+    {
+      "cell": 74,
+      "midpoint": "549/4000",
+      "certified_upper": "709447301299/1000000000000"
+    },
+    {
+      "cell": 75,
+      "midpoint": "551/4000",
+      "certified_upper": "712277079437/1000000000000"
+    },
+    {
+      "cell": 76,
+      "midpoint": "553/4000",
+      "certified_upper": "11173361881/15625000000"
+    },
+    {
+      "cell": 77,
+      "midpoint": "111/800",
+      "certified_upper": "71790158203/100000000000"
+    },
+    {
+      "cell": 78,
+      "midpoint": "557/4000",
+      "certified_upper": "18017409341/25000000000"
+    },
+    {
+      "cell": 79,
+      "midpoint": "559/4000",
+      "certified_upper": "1808698891/2500000000"
+    },
+    {
+      "cell": 80,
+      "midpoint": "561/4000",
+      "certified_upper": "181562786009/250000000000"
+    },
+    {
+      "cell": 81,
+      "midpoint": "563/4000",
+      "certified_upper": "729011143509/1000000000000"
+    },
+    {
+      "cell": 82,
+      "midpoint": "113/800",
+      "certified_upper": "146351911151/200000000000"
+    },
+    {
+      "cell": 83,
+      "midpoint": "567/4000",
+      "certified_upper": "183624094121/250000000000"
+    },
+    {
+      "cell": 84,
+      "midpoint": "569/4000",
+      "certified_upper": "737221596997/1000000000000"
+    },
+    {
+      "cell": 85,
+      "midpoint": "571/4000",
+      "certified_upper": "739935205037/1000000000000"
+    },
+    {
+      "cell": 86,
+      "midpoint": "573/4000",
+      "certified_upper": "185659296411/250000000000"
+    },
+    {
+      "cell": 87,
+      "midpoint": "23/160",
+      "certified_upper": "745327522011/1000000000000"
+    },
+    {
+      "cell": 88,
+      "midpoint": "577/4000",
+      "certified_upper": "748006196329/1000000000000"
+    },
+    {
+      "cell": 89,
+      "midpoint": "579/4000",
+      "certified_upper": "37533659531/50000000000"
+    },
+    {
+      "cell": 90,
+      "midpoint": "581/4000",
+      "certified_upper": "94166060941/125000000000"
+    },
+    {
+      "cell": 91,
+      "midpoint": "583/4000",
+      "certified_upper": "151194414219/200000000000"
+    },
+    {
+      "cell": 92,
+      "midpoint": "117/800",
+      "certified_upper": "758603927473/1000000000000"
+    },
+    {
+      "cell": 93,
+      "midpoint": "587/4000",
+      "certified_upper": "380612022803/500000000000"
+    },
+    {
+      "cell": 94,
+      "midpoint": "589/4000",
+      "certified_upper": "95479052231/125000000000"
+    },
+    {
+      "cell": 95,
+      "midpoint": "591/4000",
+      "certified_upper": "30657161621/40000000000"
+    },
+    {
+      "cell": 96,
+      "midpoint": "593/4000",
+      "certified_upper": "769013914441/1000000000000"
+    },
+    {
+      "cell": 97,
+      "midpoint": "119/800",
+      "certified_upper": "771587045317/1000000000000"
+    },
+    {
+      "cell": 98,
+      "midpoint": "597/4000",
+      "certified_upper": "774148444159/1000000000000"
+    },
+    {
+      "cell": 99,
+      "midpoint": "599/4000",
+      "certified_upper": "776698127573/1000000000000"
+    },
+    {
+      "cell": 100,
+      "midpoint": "601/4000",
+      "certified_upper": "389618059/500000000"
+    },
+    {
+      "cell": 101,
+      "midpoint": "603/4000",
+      "certified_upper": "78176244389/100000000000"
+    },
+    {
+      "cell": 102,
+      "midpoint": "121/800",
+      "certified_upper": "156855427963/200000000000"
+    },
+    {
+      "cell": 103,
+      "midpoint": "607/4000",
+      "certified_upper": "157356049303/200000000000"
+    },
+    {
+      "cell": 104,
+      "midpoint": "609/4000",
+      "certified_upper": "197317952719/250000000000"
+    },
+    {
+      "cell": 105,
+      "midpoint": "611/4000",
+      "certified_upper": "791751885867/1000000000000"
+    },
+    {
+      "cell": 106,
+      "midpoint": "613/4000",
+      "certified_upper": "794220530401/1000000000000"
+    },
+    {
+      "cell": 107,
+      "midpoint": "123/800",
+      "certified_upper": "796677809163/1000000000000"
+    },
+    {
+      "cell": 108,
+      "midpoint": "617/4000",
+      "certified_upper": "99890474047/125000000000"
+    },
+    {
+      "cell": 109,
+      "midpoint": "619/4000",
+      "certified_upper": "801558555533/1000000000000"
+    },
+    {
+      "cell": 110,
+      "midpoint": "621/4000",
+      "certified_upper": "803982179083/1000000000000"
+    },
+    {
+      "cell": 111,
+      "midpoint": "623/4000",
+      "certified_upper": "80639474809/100000000000"
+    },
+    {
+      "cell": 112,
+      "midpoint": "5/32",
+      "certified_upper": "808796351849/1000000000000"
+    },
+    {
+      "cell": 113,
+      "midpoint": "627/4000",
+      "certified_upper": "81118708349/100000000000"
+    },
+    {
+      "cell": 114,
+      "midpoint": "629/4000",
+      "certified_upper": "406783519777/500000000000"
+    },
+    {
+      "cell": 115,
+      "midpoint": "631/4000",
+      "certified_upper": "203984079887/250000000000"
+    },
+    {
+      "cell": 116,
+      "midpoint": "633/4000",
+      "certified_upper": "409147512751/500000000000"
+    },
+    {
+      "cell": 117,
+      "midpoint": "127/800",
+      "certified_upper": "820643261501/1000000000000"
+    },
+    {
+      "cell": 118,
+      "midpoint": "637/4000",
+      "certified_upper": "32919245329/40000000000"
+    },
+    {
+      "cell": 119,
+      "midpoint": "639/4000",
+      "certified_upper": "825308747487/1000000000000"
+    },
+    {
+      "cell": 120,
+      "midpoint": "641/4000",
+      "certified_upper": "206906552943/250000000000"
+    },
+    {
+      "cell": 121,
+      "midpoint": "643/4000",
+      "certified_upper": "207483408447/250000000000"
+    },
+    {
+      "cell": 122,
+      "midpoint": "129/800",
+      "certified_upper": "33289244841/40000000000"
+    },
+    {
+      "cell": 123,
+      "midpoint": "647/4000",
+      "certified_upper": "208629695083/250000000000"
+    },
+    {
+      "cell": 124,
+      "midpoint": "649/4000",
+      "certified_upper": "13074948711/15625000000"
+    },
+    {
+      "cell": 125,
+      "midpoint": "651/4000",
+      "certified_upper": "419532518449/500000000000"
+    },
+    {
+      "cell": 126,
+      "midpoint": "653/4000",
+      "certified_upper": "105165480133/125000000000"
+    },
+    {
+      "cell": 127,
+      "midpoint": "131/800",
+      "certified_upper": "421786615201/500000000000"
+    },
+    {
+      "cell": 128,
+      "midpoint": "657/4000",
+      "certified_upper": "169162660569/200000000000"
+    },
+    {
+      "cell": 129,
+      "midpoint": "659/4000",
+      "certified_upper": "424022076783/500000000000"
+    },
+    {
+      "cell": 130,
+      "midpoint": "661/4000",
+      "certified_upper": "850265874719/1000000000000"
+    },
+    {
+      "cell": 131,
+      "midpoint": "663/4000",
+      "certified_upper": "852478555203/1000000000000"
+    },
+    {
+      "cell": 132,
+      "midpoint": "133/800",
+      "certified_upper": "854682280457/1000000000000"
+    },
+    {
+      "cell": 133,
+      "midpoint": "667/4000",
+      "certified_upper": "1673588149/1953125000"
+    },
+    {
+      "cell": 134,
+      "midpoint": "669/4000",
+      "certified_upper": "429531594361/500000000000"
+    },
+    {
+      "cell": 135,
+      "midpoint": "671/4000",
+      "certified_upper": "861240523893/1000000000000"
+    },
+    {
+      "cell": 136,
+      "midpoint": "673/4000",
+      "certified_upper": "172681841591/200000000000"
+    },
+    {
+      "cell": 137,
+      "midpoint": "27/160",
+      "certified_upper": "432784653513/500000000000"
+    },
+    {
+      "cell": 138,
+      "midpoint": "677/4000",
+      "certified_upper": "433860441579/500000000000"
+    },
+    {
+      "cell": 139,
+      "midpoint": "679/4000",
+      "certified_upper": "173972798867/200000000000"
+    },
+    {
+      "cell": 140,
+      "midpoint": "681/4000",
+      "certified_upper": "1743997389/2000000000"
+    },
+    {
+      "cell": 141,
+      "midpoint": "683/4000",
+      "certified_upper": "874125033601/1000000000000"
+    },
+    {
+      "cell": 142,
+      "midpoint": "137/800",
+      "certified_upper": "438121528833/500000000000"
+    },
+    {
+      "cell": 143,
+      "midpoint": "687/4000",
+      "certified_upper": "878352808897/1000000000000"
+    },
+    {
+      "cell": 144,
+      "midpoint": "689/4000",
+      "certified_upper": "176090865157/200000000000"
+    },
+    {
+      "cell": 145,
+      "midpoint": "691/4000",
+      "certified_upper": "882547643249/1000000000000"
+    },
+    {
+      "cell": 146,
+      "midpoint": "693/4000",
+      "certified_upper": "44231639639/50000000000"
+    },
+    {
+      "cell": 147,
+      "midpoint": "139/800",
+      "certified_upper": "443354901309/500000000000"
+    },
+    {
+      "cell": 148,
+      "midpoint": "697/4000",
+      "certified_upper": "888778697929/1000000000000"
+    },
+    {
+      "cell": 149,
+      "midpoint": "699/4000",
+      "certified_upper": "890839501/1000000000"
+    },
+    {
+      "cell": 150,
+      "midpoint": "701/4000",
+      "certified_upper": "446446115723/500000000000"
+    },
+    {
+      "cell": 151,
+      "midpoint": "703/4000",
+      "certified_upper": "894936906423/1000000000000"
+    },
+    {
+      "cell": 152,
+      "midpoint": "141/800",
+      "certified_upper": "896973540849/1000000000000"
+    },
+    {
+      "cell": 153,
+      "midpoint": "707/4000",
+      "certified_upper": "56187634227/62500000000"
+    },
+    {
+      "cell": 154,
+      "midpoint": "709/4000",
+      "certified_upper": "901022737903/1000000000000"
+    },
+    {
+      "cell": 155,
+      "midpoint": "711/4000",
+      "certified_upper": "451517660621/500000000000"
+    },
+    {
+      "cell": 156,
+      "midpoint": "713/4000",
+      "certified_upper": "226259976481/250000000000"
+    },
+    {
+      "cell": 157,
+      "midpoint": "143/800",
+      "certified_upper": "907036499141/1000000000000"
+    },
+    {
+      "cell": 158,
+      "midpoint": "717/4000",
+      "certified_upper": "909025107243/1000000000000"
+    },
+    {
+      "cell": 159,
+      "midpoint": "719/4000",
+      "certified_upper": "455502867981/500000000000"
+    },
+    {
+      "cell": 160,
+      "midpoint": "721/4000",
+      "certified_upper": "456489195319/500000000000"
+    },
+    {
+      "cell": 161,
+      "midpoint": "723/4000",
+      "certified_upper": "914943076437/1000000000000"
+    },
+    {
+      "cell": 162,
+      "midpoint": "29/160",
+      "certified_upper": "916899798563/1000000000000"
+    },
+    {
+      "cell": 163,
+      "midpoint": "727/4000",
+      "certified_upper": "918848562463/1000000000000"
+    },
+    {
+      "cell": 164,
+      "midpoint": "729/4000",
+      "certified_upper": "36831574961/40000000000"
+    },
+    {
+      "cell": 165,
+      "midpoint": "731/4000",
+      "certified_upper": "922722239759/1000000000000"
+    },
+    {
+      "cell": 166,
+      "midpoint": "733/4000",
+      "certified_upper": "924647166979/1000000000000"
+    },
+    {
+      "cell": 167,
+      "midpoint": "147/800",
+      "certified_upper": "463282081983/500000000000"
+    },
+    {
+      "cell": 168,
+      "midpoint": "737/4000",
+      "certified_upper": "464236620063/500000000000"
+    },
+    {
+      "cell": 169,
+      "midpoint": "739/4000",
+      "certified_upper": "58148400383/62500000000"
+    },
+    {
+      "cell": 170,
+      "midpoint": "741/4000",
+      "certified_upper": "466133837021/500000000000"
+    },
+    {
+      "cell": 171,
+      "midpoint": "743/4000",
+      "certified_upper": "934153057451/1000000000000"
+    },
+    {
+      "cell": 172,
+      "midpoint": "149/800",
+      "certified_upper": "234007642891/250000000000"
+    },
+    {
+      "cell": 173,
+      "midpoint": "747/4000",
+      "certified_upper": "187580046661/200000000000"
+    },
+    {
+      "cell": 174,
+      "midpoint": "749/4000",
+      "certified_upper": "939762061399/1000000000000"
+    },
+    {
+      "cell": 175,
+      "midpoint": "751/4000",
+      "certified_upper": "470808038219/500000000000"
+    },
+    {
+      "cell": 176,
+      "midpoint": "753/4000",
+      "certified_upper": "188692460187/200000000000"
+    },
+    {
+      "cell": 177,
+      "midpoint": "151/800",
+      "certified_upper": "945300759377/1000000000000"
+    },
+    {
+      "cell": 178,
+      "midpoint": "757/4000",
+      "certified_upper": "947131478247/1000000000000"
+    },
+    {
+      "cell": 179,
+      "midpoint": "759/4000",
+      "certified_upper": "948954486049/1000000000000"
+    },
+    {
+      "cell": 180,
+      "midpoint": "761/4000",
+      "certified_upper": "475384906659/500000000000"
+    },
+    {
+      "cell": 181,
+      "midpoint": "763/4000",
+      "certified_upper": "952577492613/1000000000000"
+    },
+    {
+      "cell": 182,
+      "midpoint": "153/800",
+      "certified_upper": "95437755851/100000000000"
+    },
+    {
+      "cell": 183,
+      "midpoint": "767/4000",
+      "certified_upper": "956170047571/1000000000000"
+    },
+    {
+      "cell": 184,
+      "midpoint": "769/4000",
+      "certified_upper": "957954998317/1000000000000"
+    },
+    {
+      "cell": 185,
+      "midpoint": "771/4000",
+      "certified_upper": "479866225591/500000000000"
+    },
+    {
+      "cell": 186,
+      "midpoint": "773/4000",
+      "certified_upper": "480751224231/500000000000"
+    },
+    {
+      "cell": 187,
+      "midpoint": "31/160",
+      "certified_upper": "192653006851/200000000000"
+    },
+    {
+      "cell": 188,
+      "midpoint": "777/4000",
+      "certified_upper": "193004050879/200000000000"
+    },
+    {
+      "cell": 189,
+      "midpoint": "779/4000",
+      "certified_upper": "7734145251/8000000000"
+    },
+    {
+      "cell": 190,
+      "midpoint": "781/4000",
+      "certified_upper": "96850878927/100000000000"
+    },
+    {
+      "cell": 191,
+      "midpoint": "783/4000",
+      "certified_upper": "242560550911/250000000000"
+    },
+    {
+      "cell": 192,
+      "midpoint": "157/800",
+      "certified_upper": "121496056433/125000000000"
+    },
+    {
+      "cell": 193,
+      "midpoint": "787/4000",
+      "certified_upper": "486843793/500000000"
+    },
+    {
+      "cell": 194,
+      "midpoint": "789/4000",
+      "certified_upper": "975399661723/1000000000000"
+    },
+    {
+      "cell": 195,
+      "midpoint": "791/4000",
+      "certified_upper": "977104734203/1000000000000"
+    },
+    {
+      "cell": 196,
+      "midpoint": "793/4000",
+      "certified_upper": "978802860001/1000000000000"
+    },
+    {
+      "cell": 197,
+      "midpoint": "159/800",
+      "certified_upper": "245123524139/250000000000"
+    },
+    {
+      "cell": 198,
+      "midpoint": "797/4000",
+      "certified_upper": "982178502079/1000000000000"
+    },
+    {
+      "cell": 199,
+      "midpoint": "799/4000",
+      "certified_upper": "983856135437/1000000000000"
+    }
+  ],
+  "scope": "Exact finite certificate plus the analytic covering, derivative and tail arguments in the note. Not a collision enumeration."
+}

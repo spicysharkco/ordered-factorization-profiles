@@ -1,0 +1,46 @@
+{
+  "conclusion": "The 43-point witness establishes an upper bound of 43 only when p=m is omitted. The p=m rows cannot be dropped for a full collision-support relaxation.",
+  "including_boundary_prime": {
+    "cap": 930,
+    "cover": 24,
+    "failures": [
+      {
+        "minus": [
+          53,
+          60,
+          116,
+          284
+        ],
+        "p": 7,
+        "plus": [],
+        "residue": 4
+      }
+    ],
+    "m": 7,
+    "minus": 22,
+    "plus": 21,
+    "prime_model": "all",
+    "size": 43,
+    "status": "EXPECTED FAILURE"
+  },
+  "p7_j3_residue4": {
+    "minus": [
+      53,
+      60,
+      116,
+      284
+    ],
+    "plus": []
+  },
+  "strict_with_small_prime_residues": {
+    "cap": 930,
+    "cover": 24,
+    "failures": [],
+    "m": 7,
+    "minus": 22,
+    "plus": 21,
+    "prime_model": "strict_plus_small_prime_residues",
+    "size": 43,
+    "status": "PASS"
+  }
+}

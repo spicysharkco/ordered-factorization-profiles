@@ -1,0 +1,217 @@
+{
+  "format": "unsigned-stopping-witness-v1",
+  "m": 7,
+  "A": 49,
+  "E": 930,
+  "prime_rule": "p>m; shifts 1..m-1",
+  "size": 32,
+  "points": [
+    49,
+    50,
+    54,
+    55,
+    68,
+    73,
+    85,
+    89,
+    90,
+    101,
+    105,
+    111,
+    113,
+    114,
+    116,
+    141,
+    184,
+    204,
+    214,
+    230,
+    231,
+    262,
+    283,
+    319,
+    337,
+    463,
+    525,
+    526,
+    529,
+    619,
+    778,
+    930
+  ],
+  "closed_cover": [
+    {
+      "left": 49,
+      "right": 56,
+      "points": [
+        49,
+        50,
+        54,
+        55
+      ]
+    },
+    {
+      "left": 68,
+      "right": 75,
+      "points": [
+        68,
+        73
+      ]
+    },
+    {
+      "left": 85,
+      "right": 92,
+      "points": [
+        85,
+        89,
+        90
+      ]
+    },
+    {
+      "left": 101,
+      "right": 108,
+      "points": [
+        101,
+        105
+      ]
+    },
+    {
+      "left": 111,
+      "right": 118,
+      "points": [
+        111,
+        113,
+        114,
+        116
+      ]
+    },
+    {
+      "left": 141,
+      "right": 148,
+      "points": [
+        141
+      ]
+    },
+    {
+      "left": 184,
+      "right": 191,
+      "points": [
+        184
+      ]
+    },
+    {
+      "left": 204,
+      "right": 211,
+      "points": [
+        204
+      ]
+    },
+    {
+      "left": 214,
+      "right": 221,
+      "points": [
+        214
+      ]
+    },
+    {
+      "left": 230,
+      "right": 237,
+      "points": [
+        230,
+        231
+      ]
+    },
+    {
+      "left": 262,
+      "right": 269,
+      "points": [
+        262
+      ]
+    },
+    {
+      "left": 283,
+      "right": 290,
+      "points": [
+        283
+      ]
+    },
+    {
+      "left": 319,
+      "right": 326,
+      "points": [
+        319
+      ]
+    },
+    {
+      "left": 337,
+      "right": 344,
+      "points": [
+        337
+      ]
+    },
+    {
+      "left": 463,
+      "right": 470,
+      "points": [
+        463
+      ]
+    },
+    {
+      "left": 525,
+      "right": 532,
+      "points": [
+        525,
+        526,
+        529
+      ]
+    },
+    {
+      "left": 619,
+      "right": 626,
+      "points": [
+        619
+      ]
+    },
+    {
+      "left": 778,
+      "right": 785,
+      "points": [
+        778
+      ]
+    },
+    {
+      "left": 930,
+      "right": 937,
+      "points": [
+        930
+      ]
+    }
+  ],
+  "packing": [
+    49,
+    68,
+    85,
+    101,
+    111,
+    141,
+    184,
+    204,
+    214,
+    230,
+    262,
+    283,
+    319,
+    337,
+    463,
+    525,
+    619,
+    778,
+    930
+  ],
+  "boundary_prime_audit": {
+    "include_p_equals_m": true,
+    "passes": true,
+    "singleton_rows": []
+  },
+  "minimum_status": "minimum unresolved portably; this file certifies only its feasible upper bound"
+}

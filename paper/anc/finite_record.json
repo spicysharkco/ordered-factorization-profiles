@@ -1,0 +1,206 @@
+{
+  "schema": "factorization-profiles-finite-record-v2",
+  "bounds": [
+    [
+      1,
+      4,
+      4
+    ],
+    [
+      2,
+      11,
+      11
+    ],
+    [
+      3,
+      39,
+      39
+    ],
+    [
+      4,
+      121,
+      121
+    ],
+    [
+      5,
+      790,
+      790
+    ],
+    [
+      6,
+      2251,
+      3509
+    ],
+    [
+      7,
+      5026,
+      20060
+    ],
+    [
+      8,
+      5026,
+      163751
+    ]
+  ],
+  "records": [
+    {
+      "m": 1,
+      "lower": 4,
+      "upper": 4,
+      "lower_status": "exact exhaustive partitions",
+      "upper_status": "explicit pair printed in the full manuscript"
+    },
+    {
+      "m": 2,
+      "lower": 11,
+      "upper": 11,
+      "lower_status": "exact exhaustive partitions",
+      "upper_status": "explicit pair printed in the full manuscript"
+    },
+    {
+      "m": 3,
+      "lower": 39,
+      "upper": 39,
+      "lower_status": "exact exhaustive partitions",
+      "upper_status": "explicit pair printed in the full manuscript"
+    },
+    {
+      "m": 4,
+      "lower": 121,
+      "upper": 121,
+      "lower_status": "exact certificate",
+      "lower_certificate": "certificates/c4_T120.json",
+      "lower_certificate_sha256": "5b10eec5747afa362d01c50ceecc44ec9ae4e5bcd1cc0f43e1b5407ff3436545",
+      "complete_lower_certificate_present": true,
+      "upper_status": "polynomial identity printed in the manuscripts",
+      "lower_replay_command": "python3 -I -B verify_collision_cert.py -m 4 -T 120 certificates/c4_T120.json",
+      "lower_replay_expected_exit_code": 0
+    },
+    {
+      "m": 5,
+      "lower": 790,
+      "upper": 790,
+      "lower_status": "exact certificate",
+      "lower_certificate": "certificates/c5_T789.json.gz",
+      "lower_certificate_sha256": "c85503c42c54b0668385e535b2d46680ab9e6b8f6c8a444d66f346c58b28748c",
+      "complete_lower_certificate_present": true,
+      "upper_status": "explicit integer witness",
+      "witness": "certificates/c5_upper_witness_790.json",
+      "witness_sha256": "019df73fae617bf917f24c30814b6a2925b64bf7fe1fc9c710153696917f6b3f",
+      "witness_length": 17,
+      "witness_E": 206,
+      "witness_support_size": 28,
+      "quotient_degree": 11,
+      "quotient_content": 2,
+      "lower_replay_command": "python3 -I -B verify_collision_cert.py -m 5 -T 789 certificates/c5_T789.json.gz",
+      "lower_replay_expected_exit_code": 0,
+      "upper_replay_command": "python3 -I -B code/verify_finite_witnesses.py",
+      "upper_replay_specification": "witness_verification.json"
+    },
+    {
+      "m": 6,
+      "lower": 2251,
+      "upper": 3509,
+      "lower_status": "certified by the included branch chain",
+      "manifest": "certificates/c6_T2250_branch.json",
+      "manifest_sha256": "c1ac5a955fc053cd468f98ad7abfc65abdea5da0625b1543451e3d98a76aba29",
+      "manifest_present": true,
+      "complete_branch_certificate_present": true,
+      "missing_pieces": [],
+      "archival_deposit": {
+        "bibliography_key": "ancillary-deposit",
+        "url": "https://github.com/spicysharkco/ordered-factorization-profiles/tree/v1.6/paper/anc/components"
+      },
+      "availability": "Both the manifest and the pinned components are included.",
+      "upper_status": "explicit integer witness",
+      "witness": "certificates/c6_upper_witness_3509.json",
+      "witness_sha256": "98bc835248d19034f3ffac7a337e9e1ebb8f6549b841e93ec6af9132d9dc25e8",
+      "witness_length": 31,
+      "witness_E": 777,
+      "witness_support_size": 52,
+      "quotient_degree": 24,
+      "quotient_content": 2,
+      "lower_replay_command": "python3 -I -B verify_branch_cert.py certificates/c6_T2250_branch.json",
+      "lower_replay_expected_exit_code": 0,
+      "lower_replay_requires": "Use the supplied components/ directory.",
+      "upper_replay_command": "python3 -I -B code/verify_finite_witnesses.py",
+      "upper_replay_specification": "witness_verification.json"
+    },
+    {
+      "m": 7,
+      "lower": 5026,
+      "upper": 20060,
+      "lower_status": "certified by the included branch chain",
+      "manifest": "certificates/c7_T5025_branch.json",
+      "manifest_sha256": "11d192d35d619112562fe7f06e09d69add9b44ba8f674b2b067072408a726031",
+      "manifest_present": true,
+      "complete_branch_certificate_present": true,
+      "missing_pieces": [],
+      "archival_deposit": {
+        "bibliography_key": "ancillary-deposit",
+        "url": "https://github.com/spicysharkco/ordered-factorization-profiles/tree/v1.6/paper/anc/components"
+      },
+      "availability": "Both the manifest and the pinned components are included.",
+      "upper_status": "explicit integer witness",
+      "witness": "certificates/c7_upper_witness_20060.json",
+      "witness_sha256": "80cef14100c3209601cdfe0e8ccee2e814d69ab1c7d2f3e970e3f2df2a203d63",
+      "witness_length": 97,
+      "witness_E": 1339,
+      "witness_support_size": 154,
+      "quotient_degree": 89,
+      "quotient_content": 1,
+      "lower_replay_command": "python3 -I -B verify_branch_cert.py certificates/c7_T5025_branch.json",
+      "lower_replay_expected_exit_code": 0,
+      "lower_replay_requires": "Use the supplied components/ directory.",
+      "upper_replay_command": "python3 -I -B code/verify_finite_witnesses.py",
+      "upper_replay_specification": "witness_verification.json"
+    },
+    {
+      "m": 8,
+      "lower": 5026,
+      "upper": 163751,
+      "lower_status": "proved by monotonicity",
+      "lower_derivation": "C(8) >= C(7) >= 5026",
+      "lower_dependency": {
+        "m": 7,
+        "lower": 5026,
+        "manifest": "certificates/c7_T5025_branch.json",
+        "manifest_sha256": "11d192d35d619112562fe7f06e09d69add9b44ba8f674b2b067072408a726031",
+        "bibliography_key": "ancillary-deposit",
+        "url": "https://github.com/spicysharkco/ordered-factorization-profiles/tree/v1.6/paper/anc/components"
+      },
+      "upper_status": "explicit integer witness",
+      "witness": "certificates/c8_upper_witness_163751.json",
+      "witness_sha256": "144d8de6fe1375f9bba1d51d8683c16f9902c11da42636da3d15d293338a657e",
+      "witness_length": 506,
+      "witness_E": 1648,
+      "witness_support_size": 438,
+      "quotient_degree": 497,
+      "quotient_content": 1,
+      "upper_replay_command": "python3 -I -B code/verify_finite_witnesses.py",
+      "upper_replay_specification": "witness_verification.json"
+    }
+  ],
+  "archival_deposit": {
+    "title": "Branch certificates",
+    "bibliography_key": "ancillary-deposit",
+    "component_layout": "components/c6_T2250/ and components/c7_T5025/ relative to the directory containing verify_branch_cert.py",
+    "unique_component_count": 21,
+    "scope": "All 21 pinned components are included for depths 6 and 7.",
+    "url": "https://github.com/spicysharkco/ordered-factorization-profiles/tree/v1.6/paper/anc/components"
+  },
+  "scope": "Finite bounds with all branch components included. The depth-eight lower bound follows by monotonicity.",
+  "replay_scope": {
+    "default_command": "python3 -I -B replay.py",
+    "default_check": "Artifact integrity and transcription only.",
+    "exact_upper_witness_command": "python3 -I -B code/verify_finite_witnesses.py",
+    "exact_upper_witness_depths": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "exact_upper_witness_expected_results": "witness_verification.json",
+    "mathematical_certificate_commands": "README.md"
+  }
+}

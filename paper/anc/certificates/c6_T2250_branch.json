@@ -1,0 +1,73 @@
+{
+  "format": "branch-chain-v1",
+  "m": 6,
+  "T": 2250,
+  "pieces": [
+    {
+      "role": "cascade",
+      "path": "components/c6_T2250/cascade/removal_certificate.json",
+      "sha256": "083ae70862b7eef2d53531ee4f3410793dbca968a7dd41410dc8205f20267283"
+    },
+    {
+      "role": "forest",
+      "path": "components/c6_T2250/push/forest_000.json.gz",
+      "sha256": "1c807adb658beef5b964a6982d4cc4f76b06875d79faeb6848925d29405dfe54",
+      "trees": 13,
+      "input": {
+        "path": "components/c6_T2250/push/input_000.json",
+        "sha256": "59a64fcedd3eae7d9603679826f6130b758f3669e4a2d5fbc761c2e138d6dccc"
+      }
+    },
+    {
+      "role": "compress",
+      "path": "components/c6_T2250/push/endpoint_000/endpoint_certificate.json",
+      "sha256": "a17c3332604d4738cc4fb7474e13d248b461f0b13927d1118c40839ac4b6f608",
+      "columns_key": "before_form_active",
+      "rows_key": "before_form_kernel_rows"
+    },
+    {
+      "role": "forest",
+      "path": "components/c6_T2250/push/forest_001.json.gz",
+      "sha256": "fa4183c8b3a0dcdb74a44580b3be09449ea08cfb459a68eabeb4204cdd19627d",
+      "trees": 24,
+      "input": {
+        "path": "components/c6_T2250/push/input_001.json",
+        "sha256": "8c242ab435ebe21fab5ed25e79978fc59a5d560af45108c9a22fe3cc31861df3"
+      }
+    },
+    {
+      "role": "compress",
+      "path": "components/c6_T2250/push/endpoint_001/endpoint_certificate.json",
+      "sha256": "dcca09b363af2c19068d647681f43f791c7e1fe35b138d99ce5e3aa55a30b073",
+      "columns_key": "before_form_active",
+      "rows_key": "before_form_kernel_rows"
+    },
+    {
+      "role": "forest",
+      "path": "components/c6_T2250/push/forest_002.json.gz",
+      "sha256": "3754915ddf27b1570c664190c2e89f52264af52c9bd2d8ad492c152ae6957bc8",
+      "trees": 1,
+      "input": {
+        "path": "components/c6_T2250/push/input_002.json",
+        "sha256": "99be8c3efd0085d8ee1630e68ca1acda551fa1e0ab4f67bd5b9e827138431c30"
+      }
+    },
+    {
+      "role": "compress",
+      "path": "components/c6_T2250/push/endpoint_002/endpoint_certificate.json",
+      "sha256": "f70cd780b3910dfe2fbbed664c582c182a3ccf0df82833aeb95134d8bc309f96",
+      "columns_key": "before_form_active",
+      "rows_key": "before_form_kernel_rows"
+    },
+    {
+      "role": "forest",
+      "path": "components/c6_T2250/push/forest_003.json.gz",
+      "sha256": "92377708967f6fb9c83dbf3a522a6fb47c6cdffe681e3ce3730099b1ee15aeef",
+      "trees": 201,
+      "input": {
+        "path": "components/c6_T2250/push/input_003.json",
+        "sha256": "4af46d67d9f161001ffe38f574042cca5fe438c2ea2921e39ec6fdbe88300666"
+      }
+    }
+  ]
+}

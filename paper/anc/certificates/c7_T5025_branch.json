@@ -1,0 +1,63 @@
+{
+  "format": "branch-chain-v1",
+  "m": 7,
+  "T": 5025,
+  "pieces": [
+    {
+      "role": "cascade",
+      "path": "components/c7_T5025/cascade/removal_certificate.json",
+      "sha256": "8825fd43c520b12c4f16f18c761bc4fc1fa47996cf1b06998cc3a71cdb6ebba8"
+    },
+    {
+      "role": "expect",
+      "active_key": "active",
+      "matrix_key": "matrix",
+      "path": "components/c7_T5025/cascade/active_set.json",
+      "sha256": "41d03e3a2d5e08e1178ff4436804708a5df2a89f058f7680708dfd20365c7f31"
+    },
+    {
+      "role": "forest",
+      "trees": 4,
+      "input": {
+        "path": "components/c7_T5025/cascade/active_set.json",
+        "sha256": "41d03e3a2d5e08e1178ff4436804708a5df2a89f058f7680708dfd20365c7f31"
+      },
+      "path": "components/c7_T5025/forest1.json.gz",
+      "sha256": "2ed57fdbaec2433675f6e9ebee5d74994ee1ad785d671fa401b48f85a9969d5e"
+    },
+    {
+      "role": "compress",
+      "columns_key": "before_form_active",
+      "rows_key": "before_form_kernel_rows",
+      "path": "components/c7_T5025/compress1/endpoint_certificate.json",
+      "sha256": "c5e5644d24ae32079e4f8690a16ae7f5e2ffa18134474a5bb6c4dba5b21e10d8"
+    },
+    {
+      "role": "forest",
+      "trees": 51,
+      "input": {
+        "path": "components/c7_T5025/compress1/endpoint_input.json",
+        "sha256": "63fa0bb6a5b49f500ca64713d2a9b8d4278704b72959af6f0d85ee8d226b8ea1"
+      },
+      "path": "components/c7_T5025/forest2.json.gz",
+      "sha256": "a35048c612d9f5f91413c913c23ba7a41cbe120ee0a7177626018039fc8dd9c6"
+    },
+    {
+      "role": "compress",
+      "columns_key": "before_form_active",
+      "rows_key": "before_form_kernel_rows",
+      "path": "components/c7_T5025/compress2/endpoint_certificate.json",
+      "sha256": "9be793342fba665a66801afc3a906b6cd2db9bd7cabb24482b91b3e4268d9d3e"
+    },
+    {
+      "role": "forest",
+      "trees": 78,
+      "input": {
+        "path": "components/c7_T5025/compress2/endpoint_input.json",
+        "sha256": "c9a0b6beb9f9a2bcdeebf3b34339860b3c849191c7be26e793722c7ccf3ef41e"
+      },
+      "path": "components/c7_T5025/forest3.json.gz",
+      "sha256": "27302edbd58fac9ebf37d22f082713f48994c49dc992d11d72ea93ca211269e3"
+    }
+  ]
+}

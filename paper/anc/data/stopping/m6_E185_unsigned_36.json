@@ -1,0 +1,183 @@
+{
+  "format": "unsigned-stopping-witness-v1",
+  "m": 6,
+  "A": 36,
+  "E": 185,
+  "prime_rule": "p>m; shifts 1..m-1",
+  "size": 36,
+  "points": [
+    36,
+    38,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    53,
+    54,
+    57,
+    59,
+    61,
+    64,
+    68,
+    69,
+    70,
+    73,
+    84,
+    90,
+    113,
+    114,
+    116,
+    118,
+    120,
+    131,
+    139,
+    140,
+    141,
+    142,
+    143,
+    151,
+    167,
+    173,
+    181,
+    185
+  ],
+  "closed_cover": [
+    {
+      "left": 36,
+      "right": 42,
+      "points": [
+        36,
+        38,
+        41
+      ]
+    },
+    {
+      "left": 43,
+      "right": 49,
+      "points": [
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "left": 53,
+      "right": 59,
+      "points": [
+        53,
+        54,
+        57,
+        59
+      ]
+    },
+    {
+      "left": 61,
+      "right": 67,
+      "points": [
+        61,
+        64
+      ]
+    },
+    {
+      "left": 68,
+      "right": 74,
+      "points": [
+        68,
+        69,
+        70,
+        73
+      ]
+    },
+    {
+      "left": 84,
+      "right": 90,
+      "points": [
+        84,
+        90
+      ]
+    },
+    {
+      "left": 113,
+      "right": 119,
+      "points": [
+        113,
+        114,
+        116,
+        118
+      ]
+    },
+    {
+      "left": 120,
+      "right": 126,
+      "points": [
+        120
+      ]
+    },
+    {
+      "left": 131,
+      "right": 137,
+      "points": [
+        131
+      ]
+    },
+    {
+      "left": 139,
+      "right": 145,
+      "points": [
+        139,
+        140,
+        141,
+        142,
+        143
+      ]
+    },
+    {
+      "left": 151,
+      "right": 157,
+      "points": [
+        151
+      ]
+    },
+    {
+      "left": 167,
+      "right": 173,
+      "points": [
+        167,
+        173
+      ]
+    },
+    {
+      "left": 181,
+      "right": 187,
+      "points": [
+        181,
+        185
+      ]
+    }
+  ],
+  "packing": [
+    36,
+    43,
+    53,
+    61,
+    68,
+    84,
+    113,
+    120,
+    131,
+    139,
+    151,
+    167,
+    181
+  ],
+  "boundary_prime_audit": {
+    "include_p_equals_m": true,
+    "passes": true,
+    "singleton_rows": []
+  },
+  "minimum_status": "Recorded certified minimum; the complete lower-bound proof is not included."
+}

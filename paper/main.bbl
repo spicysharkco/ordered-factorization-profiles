@@ -1,0 +1,67 @@
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{sprittulla} J.~Sprittulla, \emph{Ordered Factorizations with $k$ Factors},
+arXiv:1610.04826 (2016). \url{https://arxiv.org/abs/1610.04826}.
+\bibitem{eggersteiner} S.~Egger n\'e Endres and F.~Steiner,
+\emph{An exact trace formula and zeta functions for an infinite quantum graph
+with a non-standard Weyl asymptotics}, J.~Phys.~A: Math.~Theor.
+\textbf{44} (2011), 185202.
+\url{https://doi.org/10.1088/1751-8113/44/18/185202}; arXiv:1104.1364.
+\bibitem{kalmar} L.~Kalm\'ar, \emph{\"Uber die mittlere Anzahl der Produktdarstellungen
+der Zahlen (Erste Mitteilung)}, Acta Litt. Sci. Szeged
+\textbf{5} (1931), 95--107.
+\bibitem{chor} B.~Chor, P.~Lemke and Z.~Mador, \emph{On the number of
+ordered factorizations of natural numbers}, Discrete Math. \textbf{214}
+(2000), 123--133. \url{https://doi.org/10.1016/S0012-365X(99)00223-X}.
+\bibitem{erdosturk} P.~Erd\H{o}s and J.~Turk, \emph{Products of integers in short
+intervals}, Acta Arith. \textbf{44} (1984), 147--174.
+\url{https://doi.org/10.4064/aa-44-2-147-174}.
+\bibitem{shorey} T.~N.~Shorey and R.~Tijdeman, \emph{Arithmetic properties of blocks
+of consecutive integers}, in \emph{From Arithmetic to Zeta-Functions},
+Springer, 2016, 455--471. Corrected and extended version:
+arXiv:1612.05438. \url{https://doi.org/10.1007/978-3-319-28203-9_27}.
+\bibitem{dlmf} F.~W.~J.~Olver, A.~B.~Olde Daalhuis, D.~W.~Lozier, B.~I.~Schneider, R.~F.~Boisvert,
+C.~W.~Clark, B.~R.~Miller, B.~V.~Saunders, H.~S.~Cohl and M.~A.~McClain, eds.,
+\emph{NIST Digital Library of Mathematical Functions}, Release 1.2.8 of
+2026-09-15, \S18.5(i), equation (18.5.1). \url{https://dlmf.nist.gov/18.5.E1}.
+\bibitem{rosser} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some
+functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
+\url{https://doi.org/10.1215/ijm/1255631807}.
+\bibitem{greenruzsa} B.~Green and I.~Z.~Ruzsa, \emph{Freiman's theorem in an
+arbitrary abelian group}, J. London Math. Soc. \textbf{75}(1) (2007),
+163--175. \url{https://doi.org/10.1112/jlms/jdl021}.
+\bibitem{cheung} K.~K.~H.~Cheung, A.~Gleixner and D.~E.~Steffy, \emph{Verifying
+integer programming results}, in IPCO 2017, LNCS \textbf{10328}, 148--160.
+\url{https://doi.org/10.1007/978-3-319-59250-3_13}.
+\bibitem{oshp} T.~Oliveira e Silva, S.~Herzog and S.~Pardi, \emph{Empirical
+verification of the even Goldbach conjecture and computation of prime gaps
+up to $4\cdot10^{18}$}, Math. Comp. \textbf{83}(288) (2014), 2033--2060.
+\url{https://doi.org/10.1090/S0025-5718-2013-02787-1}.
+\bibitem{stadlmann} J.~Stadlmann, \emph{On the mean square gap between primes},
+arXiv:2212.10867 (2022). \url{https://arxiv.org/abs/2212.10867}.
+\bibitem{jutila} M.~Jutila, \emph{On numbers with a large prime factor. II},
+J. Indian Math. Soc. (N.S.) \textbf{38} (1974), 125--130.
+\bibitem{sander} J.~W.~Sander, \emph{On numbers with a large prime power factor},
+Acta Math. Hungar. \textbf{63}(2) (1994), 149--165.
+\url{https://doi.org/10.1007/BF01874946}.
+\bibitem{rst} K.~Ramachandra, T.~N.~Shorey and R.~Tijdeman, \emph{On Grimm's problem
+relating to factorisation of a block of consecutive integers. II},
+J. reine angew. Math. \textbf{288} (1976), 192--201.
+\url{https://doi.org/10.1515/crll.1976.288.192}.
+\bibitem{carneiro_milinovich_soundararajan} E.~Carneiro, M.~B.~Milinovich,
+and K.~Soundararajan, \emph{Fourier optimization and prime gaps},
+Comment. Math. Helv. \textbf{94}(3) (2019), 533--568.
+\url{https://doi.org/10.4171/CMH/467}; arXiv:1708.04122v2.
+\url{https://arxiv.org/abs/1708.04122v2}.
+\bibitem{ancillary} \emph{Ancillary data and verification code for
+Collisions in Ordered-Factorization Profiles}, version 1.6 (2026).
+The accompanying \texttt{anc/} directory contains the scalar cells,
+the complete five-column cubic-chain table, finite collision witnesses,
+certificate manifests, and verification code. File identities and replay
+instructions are in \texttt{anc/README.md},
+\texttt{anc/certificate\_index.json}, and \texttt{anc/SHA256SUMS}.
+\bibitem{ancillary-deposit} Spicy Shark, \emph{Branch certificates for
+depths six and seven}, version 1.6 (2026). The $21$ components are
+included under \path{paper/anc/components/} in the
+\href{https://github.com/spicysharkco/ordered-factorization-profiles/tree/v1.6/paper/anc/components}{versioned repository}.
+\url{https://github.com/spicysharkco/ordered-factorization-profiles}.
+\end{thebibliography}

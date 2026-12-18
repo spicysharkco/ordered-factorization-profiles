@@ -1,0 +1,172 @@
+{
+  "schema": "factorization-profiles-stopping-records-v1",
+  "scope": "Full-paper labelled finite remarks only; no asymptotic growth conclusion.",
+  "source_file": "data/stopping_results_summary.json",
+  "source_sha256": "e8d1b17b617111e6c658d8fb95b36bf4345db97b9449ad731db48ae328d7b5e1",
+  "status": "certified",
+  "row_models": {
+    "strict": "p>m",
+    "boundary": "p>=m",
+    "all": "boundary rows and every residue class modulo p<m"
+  },
+  "open_ranges": [
+    {
+      "m": 7,
+      "E": 930,
+      "lower": 27,
+      "upper": 32
+    },
+    {
+      "m": 8,
+      "E": 1534,
+      "lower": 48,
+      "upper": 61
+    }
+  ],
+  "unsigned_forced_onset": [
+    {
+      "m": 6,
+      "A": 36,
+      "K_peel": 185,
+      "forced_E": 185,
+      "literal_H": 185,
+      "portable_range": [
+        36,
+        36
+      ],
+      "witness_cover": 13
+    },
+    {
+      "m": 7,
+      "A": 49,
+      "K_peel": 402,
+      "forced_E": 402,
+      "literal_H": 402,
+      "portable_range": [
+        36,
+        36
+      ],
+      "witness_cover": 16
+    },
+    {
+      "m": 8,
+      "A": 64,
+      "K_peel": 665,
+      "forced_E": 665,
+      "literal_H": 665,
+      "portable_range": [
+        75,
+        75
+      ],
+      "witness_cover": 27
+    },
+    {
+      "m": 9,
+      "A": 81,
+      "K_peel": 1332,
+      "forced_E": 1332,
+      "literal_H": 1332,
+      "portable_range": [
+        113,
+        113
+      ],
+      "witness_cover": 42
+    },
+    {
+      "m": 10,
+      "A": 100,
+      "K_peel": 2226,
+      "forced_E": 2226,
+      "literal_H": 2226,
+      "portable_range": [
+        166,
+        166
+      ],
+      "witness_cover": 50
+    },
+    {
+      "m": 11,
+      "A": 121,
+      "K_peel": 3469,
+      "forced_E": 3469,
+      "literal_H": 3469,
+      "portable_range": [
+        247,
+        247
+      ],
+      "witness_cover": 75
+    },
+    {
+      "m": 12,
+      "A": 144,
+      "K_peel": 7351,
+      "forced_E": 7351,
+      "literal_H": 7351,
+      "portable_range": [
+        400,
+        412
+      ],
+      "witness_cover": 141
+    }
+  ],
+  "signed_onsets_boundary_and_all": [
+    {
+      "m": 6,
+      "A": 36,
+      "K_signed": 203,
+      "minimum_size": 48,
+      "witness_cover": 16
+    },
+    {
+      "m": 7,
+      "A": 49,
+      "K_signed": 421,
+      "minimum_size": 58,
+      "witness_cover": 21
+    },
+    {
+      "m": 8,
+      "A": 64,
+      "K_signed": 710,
+      "minimum_size": 106,
+      "witness_cover": 29
+    },
+    {
+      "m": 9,
+      "A": 81,
+      "K_signed": 1334,
+      "minimum_size": 172,
+      "witness_cover": 51
+    }
+  ],
+  "strict_signed_43": {
+    "m": 7,
+    "E": 930,
+    "size": 43,
+    "cover": 24,
+    "valid_models": [
+      "strict",
+      "strict plus p<m residue classes"
+    ],
+    "invalid_models": [
+      "boundary",
+      "all"
+    ],
+    "failing_row": {
+      "p": 7,
+      "j": 3,
+      "residue": 4,
+      "plus": [],
+      "minus": [
+        53,
+        60,
+        116,
+        284
+      ]
+    }
+  },
+  "onset_minimum_scope": "The unsigned minimum has maximum forced to K_peel(m;m^2), the narrowest feasible window. Values can fall at larger forced maxima. These minima do not establish superlinear size in a fixed polynomial window.",
+  "cover_scope": "Covers are for the displayed witnesses, not minima over all cardinality minimizers.",
+  "complete_minimum_proof_packages_present": false,
+  "availability": "Numerical summaries and upper witnesses are included. Complete LRAT, VIPR, exact dual trees and rank replay packages for minimum and onset assertions are not included."
+}

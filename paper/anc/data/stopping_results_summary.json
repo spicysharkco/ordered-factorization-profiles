@@ -1,0 +1,254 @@
+{
+  "format": "stopping-results-summary-v1",
+  "status_convention": "Recorded exact finite computations; complete proof objects are required for replay of lower bounds. Ranges remain open unless endpoints coincide.",
+  "unsigned_onsets": [
+    {
+      "m": 6,
+      "A": 36,
+      "K_peel": 185,
+      "forced_E": 185,
+      "literal_H": 185,
+      "portable_range": [
+        36,
+        36
+      ],
+      "witness_cover": 13
+    },
+    {
+      "m": 7,
+      "A": 49,
+      "K_peel": 402,
+      "forced_E": 402,
+      "literal_H": 402,
+      "portable_range": [
+        36,
+        36
+      ],
+      "witness_cover": 16
+    },
+    {
+      "m": 8,
+      "A": 64,
+      "K_peel": 665,
+      "forced_E": 665,
+      "literal_H": 665,
+      "portable_range": [
+        75,
+        75
+      ],
+      "witness_cover": 27
+    },
+    {
+      "m": 9,
+      "A": 81,
+      "K_peel": 1332,
+      "forced_E": 1332,
+      "literal_H": 1332,
+      "portable_range": [
+        113,
+        113
+      ],
+      "witness_cover": 42
+    },
+    {
+      "m": 10,
+      "A": 100,
+      "K_peel": 2226,
+      "forced_E": 2226,
+      "literal_H": 2226,
+      "portable_range": [
+        166,
+        166
+      ],
+      "witness_cover": 50
+    },
+    {
+      "m": 11,
+      "A": 121,
+      "K_peel": 3469,
+      "forced_E": 3469,
+      "literal_H": 3469,
+      "portable_range": [
+        247,
+        247
+      ],
+      "witness_cover": 75
+    },
+    {
+      "m": 12,
+      "A": 144,
+      "K_peel": 7351,
+      "forced_E": 7351,
+      "literal_H": 7351,
+      "portable_range": [
+        400,
+        412
+      ],
+      "witness_cover": 141
+    }
+  ],
+  "supplementary_endpoints": [
+    {
+      "m": 6,
+      "A": 36,
+      "K_peel": 185,
+      "forced_E": 263,
+      "literal_H": 277,
+      "portable_range": [
+        29,
+        29
+      ],
+      "witness_cover": 14
+    },
+    {
+      "m": 7,
+      "A": 49,
+      "K_peel": 402,
+      "forced_E": 580,
+      "literal_H": 603,
+      "portable_range": [
+        37,
+        37
+      ],
+      "witness_cover": 24
+    },
+    {
+      "m": 8,
+      "A": 64,
+      "K_peel": 665,
+      "forced_E": 898,
+      "literal_H": 997,
+      "portable_range": [
+        25,
+        53
+      ],
+      "witness_cover": 26
+    },
+    {
+      "m": 9,
+      "A": 81,
+      "K_peel": 1332,
+      "forced_E": 1962,
+      "literal_H": 1998,
+      "portable_range": [
+        48,
+        112
+      ],
+      "witness_cover": 52
+    },
+    {
+      "m": 10,
+      "A": 100,
+      "K_peel": 2226,
+      "forced_E": 3287,
+      "literal_H": 3339,
+      "portable_range": [
+        75,
+        168
+      ],
+      "witness_cover": 73
+    },
+    {
+      "m": 11,
+      "A": 121,
+      "K_peel": 3469,
+      "forced_E": 5197,
+      "literal_H": 5203,
+      "portable_range": [
+        70,
+        258
+      ],
+      "witness_cover": 92
+    },
+    {
+      "m": 12,
+      "A": 144,
+      "K_peel": 7351,
+      "forced_E": 10925,
+      "literal_H": 11026,
+      "portable_range": [
+        82,
+        547
+      ],
+      "witness_cover": 177
+    }
+  ],
+  "literal_half_cap_status": "All seven forced maxima H=floor(3K/2) are infeasible. Their whole prefixes remain nonempty. E* values are a separate supplementary experiment.",
+  "signed_onsets_both_models": [
+    {
+      "m": 6,
+      "A": 36,
+      "K_signed": 203,
+      "minimum_size": 48,
+      "witness_cover": 16
+    },
+    {
+      "m": 7,
+      "A": 49,
+      "K_signed": 421,
+      "minimum_size": 58,
+      "witness_cover": 21
+    },
+    {
+      "m": 8,
+      "A": 64,
+      "K_signed": 710,
+      "minimum_size": 106,
+      "witness_cover": 29
+    },
+    {
+      "m": 9,
+      "A": 81,
+      "K_signed": 1334,
+      "minimum_size": 172,
+      "witness_cover": 51
+    }
+  ],
+  "unfinished": [
+    "Unsigned minimum at m=7, E=930 remains 27..32; no smaller witness or complete exclusion through size 31 is included.",
+    "Unsignedm12 onset minimum remains400..412.",
+    "Supplementary E* minima form open intervals for m8..12."
+  ],
+  "finite_comparison": "True unsigned minimum/m decreases m6 to7 and strictly increases m7 through12; no asymptotic conclusion.",
+  "cover_scope": "Exact minimum closed-diameter-m cover of each displayed witness; not optimized across all minimum-size supports.",
+  "strict_signed_43": {
+    "status": "Feasible for p>m, also after adding residue classes modulo p<m; fails the p=m=7 row at residue 4.",
+    "size": 43,
+    "cover": 24,
+    "failing_boundary_row": {
+      "p": 7,
+      "j": 3,
+      "residue": 4,
+      "plus": [],
+      "minus": [
+        53,
+        60,
+        116,
+        284
+      ]
+    }
+  },
+  "peeling_values_m17_to_m24": {
+    "status": "Recorded exact computations; proof objects not included.",
+    "values": {
+      "17": 191322,
+      "18": 358031,
+      "19": 652790,
+      "20": 1222317,
+      "21": 2126588,
+      "22": 3783011,
+      "23": 6773760,
+      "24": 12178333
+    }
+  },
+  "unresolved_ranges": {
+    "m7": [
+      27,
+      32
+    ],
+    "m8": [
+      48,
+      61
+    ]
+  }
+}

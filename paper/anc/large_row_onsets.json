@@ -1,0 +1,100 @@
+{
+  "schema": "factorization-profiles-large-row-onsets-v1",
+  "scope": "Full-paper labelled finite remark only. Rows p>m, columns [m^2,E].",
+  "source_file": "data/large_row_profile_summary.json",
+  "source_sha256": "b862f118ad3da74b4feb164e2f999fd1dd139e221bc5c65355e5706737ac065f",
+  "status": "exact computation",
+  "cover_convention": "Closed intervals [x,x+m]; minimum cover of the displayed witness only.",
+  "lower_onset_certificate_available": false,
+  "m14_kernel_file_available": false,
+  "cases": [
+    {
+      "m": 7,
+      "A": 49,
+      "first_E": 633,
+      "last_zero_E": 632,
+      "ratio": "633/343",
+      "support_size": 203,
+      "diameter_m_witness_cover": 44,
+      "is_minimum_stopping_set": false,
+      "kernel_file": "data/large_row_kernel/first_large_m7.json"
+    },
+    {
+      "m": 8,
+      "A": 64,
+      "first_E": 1332,
+      "last_zero_E": 1331,
+      "ratio": "333/128",
+      "support_size": 424,
+      "diameter_m_witness_cover": 78,
+      "is_minimum_stopping_set": false,
+      "kernel_file": "data/large_row_kernel/first_large_m8.json"
+    },
+    {
+      "m": 9,
+      "A": 81,
+      "first_E": 2521,
+      "last_zero_E": 2520,
+      "ratio": "2521/729",
+      "support_size": 842,
+      "diameter_m_witness_cover": 137,
+      "is_minimum_stopping_set": false,
+      "kernel_file": "data/large_row_kernel/first_large_m9.json"
+    },
+    {
+      "m": 10,
+      "A": 100,
+      "first_E": 4703,
+      "last_zero_E": 4702,
+      "ratio": "4703/1000",
+      "support_size": 1565,
+      "diameter_m_witness_cover": 244,
+      "is_minimum_stopping_set": false,
+      "kernel_file": "data/large_row_kernel/first_large_m10.json"
+    },
+    {
+      "m": 11,
+      "A": 121,
+      "first_E": 8875,
+      "last_zero_E": 8874,
+      "ratio": "8875/1331",
+      "support_size": 2679,
+      "diameter_m_witness_cover": 380,
+      "is_minimum_stopping_set": false,
+      "kernel_file": "data/large_row_kernel/first_large_m11.json"
+    },
+    {
+      "m": 12,
+      "A": 144,
+      "first_E": 16997,
+      "last_zero_E": 16996,
+      "ratio": "16997/1728",
+      "support_size": 4832,
+      "diameter_m_witness_cover": 659,
+      "is_minimum_stopping_set": false,
+      "kernel_file": "data/large_row_kernel/first_large_m12.json"
+    },
+    {
+      "m": 13,
+      "A": 169,
+      "first_E": 32104,
+      "last_zero_E": 32103,
+      "ratio": "32104/2197",
+      "support_size": 8453,
+      "diameter_m_witness_cover": 1042,
+      "is_minimum_stopping_set": false,
+      "kernel_file": "data/large_row_kernel/first_large_m13.json"
+    },
+    {
+      "m": 14,
+      "A": 196,
+      "first_E": 57995,
+      "last_zero_E": 57994,
+      "ratio": "8285/392",
+      "support_size": 14370,
+      "diameter_m_witness_cover": 1736,
+      "is_minimum_stopping_set": false,
+      "kernel_file": null
+    }
+  ]
+}

@@ -1,0 +1,681 @@
+{
+  "schema": "factorization-profiles-certificate-index-v2",
+  "current_finite_bounds": [
+    [
+      1,
+      4,
+      4
+    ],
+    [
+      2,
+      11,
+      11
+    ],
+    [
+      3,
+      39,
+      39
+    ],
+    [
+      4,
+      121,
+      121
+    ],
+    [
+      5,
+      790,
+      790
+    ],
+    [
+      6,
+      2251,
+      3509
+    ],
+    [
+      7,
+      5026,
+      20060
+    ],
+    [
+      8,
+      5026,
+      163751
+    ]
+  ],
+  "files": [
+    {
+      "file": "README.md",
+      "sha256": "0a4afafebd5618b7bfb470f3480417661def83b18b46fdc7264f2574f1e1a0dd",
+      "bytes": 11734,
+      "role": "documentation",
+      "scope": "File formats, evidence status, and reproducible commands."
+    },
+    {
+      "file": "certificates/c4_T120.json",
+      "sha256": "5b10eec5747afa362d01c50ceecc44ec9ae4e5bcd1cc0f43e1b5407ff3436545",
+      "bytes": 41677,
+      "role": "exact lower-bound certificate",
+      "scope": "Complete finite exclusion certificate; optional exact replay available."
+    },
+    {
+      "file": "certificates/c5_T300.json",
+      "sha256": "c1d5a3047f74735c541ec99caadff56f04e4ecd315748636ad1363b2b70749b3",
+      "bytes": 290196,
+      "role": "exact lower-bound certificate",
+      "scope": "Complete finite exclusion certificate; optional exact replay available."
+    },
+    {
+      "file": "certificates/c5_T789.json.gz",
+      "sha256": "c85503c42c54b0668385e535b2d46680ab9e6b8f6c8a444d66f346c58b28748c",
+      "bytes": 8832119,
+      "role": "exact lower-bound certificate",
+      "scope": "Complete finite exclusion certificate; optional exact replay available."
+    },
+    {
+      "file": "certificates/c5_upper_witness_790.json",
+      "sha256": "019df73fae617bf917f24c30814b6a2925b64bf7fe1fc9c710153696917f6b3f",
+      "bytes": 2328,
+      "role": "explicit integer witness",
+      "scope": "Exact collision upper witness; checked by code/verify_finite_witnesses.py."
+    },
+    {
+      "file": "certificates/c6_T2250_branch.json",
+      "sha256": "c1ac5a955fc053cd468f98ad7abfc65abdea5da0625b1543451e3d98a76aba29",
+      "bytes": 2619,
+      "role": "pinned branch manifest",
+      "scope": "All files pinned by this manifest are included under components/."
+    },
+    {
+      "file": "certificates/c6_upper_witness_3509.json",
+      "sha256": "98bc835248d19034f3ffac7a337e9e1ebb8f6549b841e93ec6af9132d9dc25e8",
+      "bytes": 5010,
+      "role": "explicit integer witness",
+      "scope": "Exact collision upper witness; checked by code/verify_finite_witnesses.py."
+    },
+    {
+      "file": "certificates/c7_T5025_branch.json",
+      "sha256": "11d192d35d619112562fe7f06e09d69add9b44ba8f674b2b067072408a726031",
+      "bytes": 2182,
+      "role": "pinned branch manifest",
+      "scope": "All files pinned by this manifest are included under components/."
+    },
+    {
+      "file": "certificates/c7_upper_witness_20060.json",
+      "sha256": "80cef14100c3209601cdfe0e8ccee2e814d69ab1c7d2f3e970e3f2df2a203d63",
+      "bytes": 23628,
+      "role": "explicit integer witness",
+      "scope": "Exact collision upper witness; checked by code/verify_finite_witnesses.py."
+    },
+    {
+      "file": "certificates/c8_upper_witness_163751.json",
+      "sha256": "144d8de6fe1375f9bba1d51d8683c16f9902c11da42636da3d15d293338a657e",
+      "bytes": 400315,
+      "role": "explicit integer witness",
+      "scope": "Exact collision upper witness; checked by code/verify_finite_witnesses.py."
+    },
+    {
+      "file": "chain_table_v16.csv",
+      "sha256": "2d11a1b1db65f10297ae6a5bf5b1d6ca5aad592cdb186d63468feb934d3de5f0",
+      "bytes": 12145,
+      "role": "exact transcription",
+      "scope": "The five displayed columns of the 138 chain records."
+    },
+    {
+      "file": "code/cubic_finite_chain.py",
+      "sha256": "6c14ad02ac226d19da118caee28d337629dac712ad4b8e58b764e91833be719a",
+      "bytes": 10149,
+      "role": "exact certificate checker",
+      "scope": "Optional standard-library mathematical certificate checker; its command and required files are specified in README.md."
+    },
+    {
+      "file": "code/verify_finite_witnesses.py",
+      "sha256": "992d71d6a6ad3d157c3079555db4dc9293524e6f96302545fd899abeb022afa1",
+      "bytes": 15802,
+      "role": "exact witness checker",
+      "scope": "Default checks the depth-5 through depth-8 upper witnesses; optional mode checks selected large-prime kernel vectors only."
+    },
+    {
+      "file": "code/verify_scalar_cells.py",
+      "sha256": "676457b3c97f60cbb34304acae650387a2ae60da75afa1f2cd087d1488d36c2e",
+      "bytes": 3720,
+      "role": "exact certificate checker",
+      "scope": "Optional standard-library mathematical certificate checker; its command and required files are specified in README.md."
+    },
+    {
+      "file": "components/c6_T2250/cascade/removal_certificate.json",
+      "sha256": "083ae70862b7eef2d53531ee4f3410793dbca968a7dd41410dc8205f20267283",
+      "bytes": 4366114,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/endpoint_000/endpoint_certificate.json",
+      "sha256": "a17c3332604d4738cc4fb7474e13d248b461f0b13927d1118c40839ac4b6f608",
+      "bytes": 856220,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/endpoint_001/endpoint_certificate.json",
+      "sha256": "dcca09b363af2c19068d647681f43f791c7e1fe35b138d99ce5e3aa55a30b073",
+      "bytes": 734988,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/endpoint_002/endpoint_certificate.json",
+      "sha256": "f70cd780b3910dfe2fbbed664c582c182a3ccf0df82833aeb95134d8bc309f96",
+      "bytes": 727379,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/forest_000.json.gz",
+      "sha256": "1c807adb658beef5b964a6982d4cc4f76b06875d79faeb6848925d29405dfe54",
+      "bytes": 90799,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/forest_001.json.gz",
+      "sha256": "fa4183c8b3a0dcdb74a44580b3be09449ea08cfb459a68eabeb4204cdd19627d",
+      "bytes": 2739702,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/forest_002.json.gz",
+      "sha256": "3754915ddf27b1570c664190c2e89f52264af52c9bd2d8ad492c152ae6957bc8",
+      "bytes": 10960,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/forest_003.json.gz",
+      "sha256": "92377708967f6fb9c83dbf3a522a6fb47c6cdffe681e3ce3730099b1ee15aeef",
+      "bytes": 57043965,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/input_000.json",
+      "sha256": "59a64fcedd3eae7d9603679826f6130b758f3669e4a2d5fbc761c2e138d6dccc",
+      "bytes": 252582,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/input_001.json",
+      "sha256": "8c242ab435ebe21fab5ed25e79978fc59a5d560af45108c9a22fe3cc31861df3",
+      "bytes": 225853,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/input_002.json",
+      "sha256": "99be8c3efd0085d8ee1630e68ca1acda551fa1e0ab4f67bd5b9e827138431c30",
+      "bytes": 209461,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c6_T2250/push/input_003.json",
+      "sha256": "4af46d67d9f161001ffe38f574042cca5fe438c2ea2921e39ec6fdbe88300666",
+      "bytes": 207624,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/cascade/active_set.json",
+      "sha256": "41d03e3a2d5e08e1178ff4436804708a5df2a89f058f7680708dfd20365c7f31",
+      "bytes": 312297,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/cascade/removal_certificate.json",
+      "sha256": "8825fd43c520b12c4f16f18c761bc4fc1fa47996cf1b06998cc3a71cdb6ebba8",
+      "bytes": 22175604,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/compress1/endpoint_certificate.json",
+      "sha256": "c5e5644d24ae32079e4f8690a16ae7f5e2ffa18134474a5bb6c4dba5b21e10d8",
+      "bytes": 1235863,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/compress1/endpoint_input.json",
+      "sha256": "63fa0bb6a5b49f500ca64713d2a9b8d4278704b72959af6f0d85ee8d226b8ea1",
+      "bytes": 303119,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/compress2/endpoint_certificate.json",
+      "sha256": "9be793342fba665a66801afc3a906b6cd2db9bd7cabb24482b91b3e4268d9d3e",
+      "bytes": 754426,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/compress2/endpoint_input.json",
+      "sha256": "c9a0b6beb9f9a2bcdeebf3b34339860b3c849191c7be26e793722c7ccf3ef41e",
+      "bytes": 223253,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/forest1.json.gz",
+      "sha256": "2ed57fdbaec2433675f6e9ebee5d74994ee1ad785d671fa401b48f85a9969d5e",
+      "bytes": 17316,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/forest2.json.gz",
+      "sha256": "a35048c612d9f5f91413c913c23ba7a41cbe120ee0a7177626018039fc8dd9c6",
+      "bytes": 3723158,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "components/c7_T5025/forest3.json.gz",
+      "sha256": "27302edbd58fac9ebf37d22f082713f48994c49dc992d11d72ea93ca211269e3",
+      "bytes": 2327002,
+      "role": "branch certificate component",
+      "scope": "Verified with its manifest by verify_branch_cert.py."
+    },
+    {
+      "file": "cubic_chain_m187081.json",
+      "sha256": "77981c1aefac988205a1379e32f1b4eee1065813a1204a8922fb14f1147ccc6f",
+      "bytes": 40369,
+      "role": "exact certificate",
+      "scope": "The 138 stored sufficient-test parameters; byte identity retained."
+    },
+    {
+      "file": "data/large_row_kernel/first_large_m10.json",
+      "sha256": "726131ac942b1b8ecfab42e97bf6aff3fe1cccca1e5555a6f745802f5d747b2d",
+      "bytes": 340254,
+      "role": "exact integer kernel witness",
+      "scope": "Existence in the large-prime row kernel only; not firstness, rank, nullity, stopping-set optimality or a full collision."
+    },
+    {
+      "file": "data/large_row_kernel/first_large_m11.json",
+      "sha256": "ae7d8c3b6f82102c3c448831eba6ae57c384244849399f6a952e99bc2f40a8dc",
+      "bytes": 958365,
+      "role": "exact integer kernel witness",
+      "scope": "Existence in the large-prime row kernel only; not firstness, rank, nullity, stopping-set optimality or a full collision."
+    },
+    {
+      "file": "data/large_row_kernel/first_large_m12.json",
+      "sha256": "c0b8c182eb8d09d6ab595dc0a94ecfbfb358ef7664d5b54c5c209e604e467b3c",
+      "bytes": 2947622,
+      "role": "exact integer kernel witness",
+      "scope": "Existence in the large-prime row kernel only; not firstness, rank, nullity, stopping-set optimality or a full collision."
+    },
+    {
+      "file": "data/large_row_kernel/first_large_m13.json",
+      "sha256": "b4df49879c8712332d9cfa46bcf9a9ab1788d76765b79e5adc750ad2b0378ac3",
+      "bytes": 8725808,
+      "role": "exact integer kernel witness",
+      "scope": "Existence in the large-prime row kernel only; not firstness, rank, nullity, stopping-set optimality or a full collision."
+    },
+    {
+      "file": "data/large_row_kernel/first_large_m7.json",
+      "sha256": "d6244983d2e03518e5f7de71918058e6f6d46503ed90a4d2258dd0a7d80dcfac",
+      "bytes": 7143,
+      "role": "exact integer kernel witness",
+      "scope": "Existence in the large-prime row kernel only; not firstness, rank, nullity, stopping-set optimality or a full collision."
+    },
+    {
+      "file": "data/large_row_kernel/first_large_m8.json",
+      "sha256": "baa5b20cf47a87eea3f1b8d3b5b22cccd46e3f044218633bf6aa87ad220408a7",
+      "bytes": 27656,
+      "role": "exact integer kernel witness",
+      "scope": "Existence in the large-prime row kernel only; not firstness, rank, nullity, stopping-set optimality or a full collision."
+    },
+    {
+      "file": "data/large_row_kernel/first_large_m9.json",
+      "sha256": "991282319cca80a8c5f1a38e19ffdead15e60c5a964449e324de2b9a746e8150",
+      "bytes": 101784,
+      "role": "exact integer kernel witness",
+      "scope": "Existence in the large-prime row kernel only; not firstness, rank, nullity, stopping-set optimality or a full collision."
+    },
+    {
+      "file": "data/large_row_profile_summary.json",
+      "sha256": "b862f118ad3da74b4feb164e2f999fd1dd139e221bc5c65355e5706737ac065f",
+      "bytes": 35273,
+      "role": "exact finite record",
+      "scope": "Large-row onset and witness-summary data; complete prefix-rank proof packages and depth-14 kernel vector are not included."
+    },
+    {
+      "file": "data/stopping/m6_E185_unsigned_36.json",
+      "sha256": "6e15b7f9d85ebad003fe7f15350efe645fb869ed8cdc659eb9df1a548ee91379",
+      "bytes": 2254,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/m6_E425_unsigned_19.json",
+      "sha256": "7a25ce3e3e52020e6f94a3c9e230c517817c0bf446bf633c747699baf511b513",
+      "bytes": 2084,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/m7_E930_unsigned_32.json",
+      "sha256": "bab596a8d7e9339e5545e1e9f2e96a392ea44b0742aecdfec2ee5f58fd3bf349",
+      "bytes": 2716,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/m8_E1534_unsigned_61.json",
+      "sha256": "9d9f82c639795446adf25b9d5148cf6982f97553802b059b6f3c805b9cc2a6e8",
+      "bytes": 4858,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/m8_E665_unsigned_75.json",
+      "sha256": "bf17d788a35a93ef5ae76826eaf192e6b176e7a46d025d3b3481a0e8e36396ab",
+      "bytes": 4329,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/signed43_boundary_audit.json",
+      "sha256": "3ad2559f4c4f7dbf46dea3cbccc9428f2074ff4dd8a923f43bd2c8655944c657",
+      "bytes": 889,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/signed_onset_m6.json",
+      "sha256": "17eca90c357d11dda7db7263446300eedd7cb874ff0a9a153d83b4b70f8a8b30",
+      "bytes": 1145,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/signed_onset_m7.json",
+      "sha256": "1c16d5489297faff2d216e52a45cccfc66b7651f5abaa58109aa5931dd9bdb26",
+      "bytes": 1424,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/signed_onset_m8.json",
+      "sha256": "0641b756b0928c5dbe82e0425817ce5867bc1c830726d8d0b7bbd749c630b147",
+      "bytes": 2122,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/signed_onset_m9.json",
+      "sha256": "ddcb5a28419c2c2fe2bd70d688811b2ab624ac9d314c6e970eeaa9da8bf0dfd5",
+      "bytes": 3520,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/unsigned_onset_m10.json",
+      "sha256": "a54dc207c80d7ee1b7cfd1b217685af44be86a6c168a90b643eeb10dfa2172a2",
+      "bytes": 3702,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/unsigned_onset_m11.json",
+      "sha256": "e8a7e6eb78e50f8771271dc9df89c53cb198278766e6be63fbc0f29d3d5522b1",
+      "bytes": 5363,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/unsigned_onset_m12.json",
+      "sha256": "6edea2525b49d4f1b0c6756b1979d2468431ec905d5df87b6fb434589afed9dd",
+      "bytes": 9379,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/unsigned_onset_m6.json",
+      "sha256": "636a1ff7cbf3c40666ffb2d30a24bd7b148dfb873060ec620620dbf38988abf2",
+      "bytes": 962,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/unsigned_onset_m7.json",
+      "sha256": "37341648a39a476357e7bc21cd2a332351e16cbc272b18747b3a79d823b53ed6",
+      "bytes": 1303,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/unsigned_onset_m8.json",
+      "sha256": "98f1609223c9e6226412daa002687b4f93509d5dc0cb11a869cbb92539674325",
+      "bytes": 1797,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping/unsigned_onset_m9.json",
+      "sha256": "79dec942e91fd14a67ecb1ff60e594b910968214adfa95cf9ce71667ef38bd9d",
+      "bytes": 2901,
+      "role": "finite witness data",
+      "scope": "Stored finite upper witness or boundary-row audit; lower minimum proofs are separate."
+    },
+    {
+      "file": "data/stopping_results_summary.json",
+      "sha256": "3e345948515960ae174ccf6488a7da9aff4bad06e0f338e9f3d7076ce4cc9674",
+      "bytes": 5010,
+      "role": "certified finite record",
+      "scope": "Minimum and onset summaries; the complete lower-bound proof packages are not included."
+    },
+    {
+      "file": "finite_record.json",
+      "sha256": "097a5e73347b3c50aa0278ae77148c0c3259de599df476417c3449156028225e",
+      "bytes": 7333,
+      "role": "finite record",
+      "scope": "Finite bounds with evidence status, certificate identities, reproducible commands and availability requirements."
+    },
+    {
+      "file": "large_row_onsets.json",
+      "sha256": "ab00074a9b3fdc36f2b4b98d9ed2444fa989302e1d219ec49fbb7d5718ffc2cf",
+      "bytes": 2824,
+      "role": "exact finite record",
+      "scope": "Large-row onset and witness-summary data; complete prefix-rank proof packages and depth-14 kernel vector are not included."
+    },
+    {
+      "file": "replay.py",
+      "sha256": "ebd64827ae8251e7438c4d5c52b1d27cd6ae3f4e8f3f6e06ea6ba6411a28a034",
+      "bytes": 14998,
+      "role": "artifact checker",
+      "scope": "Standard-library integrity and transcription check; no mathematical certificate computation."
+    },
+    {
+      "file": "scalar_cells.json",
+      "sha256": "dc81a80377660c927634b3ce3123c2874e6f29b799a2f6ec064ac22b72094c27",
+      "bytes": 23568,
+      "role": "exact interval certificate",
+      "scope": "The 200 stored scalar interval cells; byte identity retained."
+    },
+    {
+      "file": "stopping_set_records.json",
+      "sha256": "5c0e842b035d47fbc340bb97a4e9689a805d1db526e5461e04ddde1360c120b7",
+      "bytes": 3542,
+      "role": "certified finite record",
+      "scope": "Minimum and onset summaries; the complete lower-bound proof packages are not included."
+    },
+    {
+      "file": "supplementary_records.json",
+      "sha256": "4728b0efe508e4611fa8b2268ee459d24a4e14df4e6ca8b1e76bf902ab00fae2",
+      "bytes": 1835,
+      "role": "mixed finite record",
+      "scope": "Exact computations, certified finite data, numerical screening and solver-only records are individually labelled."
+    },
+    {
+      "file": "verify_branch_cert.py",
+      "sha256": "28dee7762a76ba3ee9df6f4dfaafeedbd7a572d2cba6d1d8d5cbfb8cb079ba62",
+      "bytes": 21221,
+      "role": "exact certificate checker",
+      "scope": "Optional standard-library mathematical certificate checker; its command and required files are specified in README.md."
+    },
+    {
+      "file": "verify_collision_cert.py",
+      "sha256": "c91507e126a2e5c5e03ed6a54f6d871986fb9e44488adfac89a384d791ee0781",
+      "bytes": 13397,
+      "role": "exact certificate checker",
+      "scope": "Optional standard-library mathematical certificate checker; its command and required files are specified in README.md."
+    },
+    {
+      "file": "witness_verification.json",
+      "sha256": "9259f240fdbf51555c27652e5e8a9d1bce877e3f69a914bf070fe8eb8c228351",
+      "bytes": 4121,
+      "role": "exact witness replay specification",
+      "scope": "Reproducible command, checker and input hashes, and expected results for the four exact upper-witness checks."
+    }
+  ],
+  "branch_chains": [
+    {
+      "m": 6,
+      "lower": 2251,
+      "manifest": "certificates/c6_T2250_branch.json",
+      "manifest_sha256": "c1ac5a955fc053cd468f98ad7abfc65abdea5da0625b1543451e3d98a76aba29",
+      "components": [
+        {
+          "path": "components/c6_T2250/cascade/removal_certificate.json",
+          "sha256": "083ae70862b7eef2d53531ee4f3410793dbca968a7dd41410dc8205f20267283"
+        },
+        {
+          "path": "components/c6_T2250/push/forest_000.json.gz",
+          "sha256": "1c807adb658beef5b964a6982d4cc4f76b06875d79faeb6848925d29405dfe54"
+        },
+        {
+          "path": "components/c6_T2250/push/input_000.json",
+          "sha256": "59a64fcedd3eae7d9603679826f6130b758f3669e4a2d5fbc761c2e138d6dccc"
+        },
+        {
+          "path": "components/c6_T2250/push/endpoint_000/endpoint_certificate.json",
+          "sha256": "a17c3332604d4738cc4fb7474e13d248b461f0b13927d1118c40839ac4b6f608"
+        },
+        {
+          "path": "components/c6_T2250/push/forest_001.json.gz",
+          "sha256": "fa4183c8b3a0dcdb74a44580b3be09449ea08cfb459a68eabeb4204cdd19627d"
+        },
+        {
+          "path": "components/c6_T2250/push/input_001.json",
+          "sha256": "8c242ab435ebe21fab5ed25e79978fc59a5d560af45108c9a22fe3cc31861df3"
+        },
+        {
+          "path": "components/c6_T2250/push/endpoint_001/endpoint_certificate.json",
+          "sha256": "dcca09b363af2c19068d647681f43f791c7e1fe35b138d99ce5e3aa55a30b073"
+        },
+        {
+          "path": "components/c6_T2250/push/forest_002.json.gz",
+          "sha256": "3754915ddf27b1570c664190c2e89f52264af52c9bd2d8ad492c152ae6957bc8"
+        },
+        {
+          "path": "components/c6_T2250/push/input_002.json",
+          "sha256": "99be8c3efd0085d8ee1630e68ca1acda551fa1e0ab4f67bd5b9e827138431c30"
+        },
+        {
+          "path": "components/c6_T2250/push/endpoint_002/endpoint_certificate.json",
+          "sha256": "f70cd780b3910dfe2fbbed664c582c182a3ccf0df82833aeb95134d8bc309f96"
+        },
+        {
+          "path": "components/c6_T2250/push/forest_003.json.gz",
+          "sha256": "92377708967f6fb9c83dbf3a522a6fb47c6cdffe681e3ce3730099b1ee15aeef"
+        },
+        {
+          "path": "components/c6_T2250/push/input_003.json",
+          "sha256": "4af46d67d9f161001ffe38f574042cca5fe438c2ea2921e39ec6fdbe88300666"
+        }
+      ],
+      "components_present_in_archive": true,
+      "replay_command": "python3 -I -B verify_branch_cert.py certificates/c6_T2250_branch.json",
+      "replay_expected_exit_code": 0,
+      "replay_requires": "All components are included under components/.",
+      "deposit": {
+        "bibliography_key": "ancillary-deposit",
+        "url": "https://github.com/spicysharkco/ordered-factorization-profiles/tree/v1.6/paper/anc/components"
+      }
+    },
+    {
+      "m": 7,
+      "lower": 5026,
+      "manifest": "certificates/c7_T5025_branch.json",
+      "manifest_sha256": "11d192d35d619112562fe7f06e09d69add9b44ba8f674b2b067072408a726031",
+      "components": [
+        {
+          "path": "components/c7_T5025/cascade/removal_certificate.json",
+          "sha256": "8825fd43c520b12c4f16f18c761bc4fc1fa47996cf1b06998cc3a71cdb6ebba8"
+        },
+        {
+          "path": "components/c7_T5025/cascade/active_set.json",
+          "sha256": "41d03e3a2d5e08e1178ff4436804708a5df2a89f058f7680708dfd20365c7f31"
+        },
+        {
+          "path": "components/c7_T5025/forest1.json.gz",
+          "sha256": "2ed57fdbaec2433675f6e9ebee5d74994ee1ad785d671fa401b48f85a9969d5e"
+        },
+        {
+          "path": "components/c7_T5025/compress1/endpoint_certificate.json",
+          "sha256": "c5e5644d24ae32079e4f8690a16ae7f5e2ffa18134474a5bb6c4dba5b21e10d8"
+        },
+        {
+          "path": "components/c7_T5025/forest2.json.gz",
+          "sha256": "a35048c612d9f5f91413c913c23ba7a41cbe120ee0a7177626018039fc8dd9c6"
+        },
+        {
+          "path": "components/c7_T5025/compress1/endpoint_input.json",
+          "sha256": "63fa0bb6a5b49f500ca64713d2a9b8d4278704b72959af6f0d85ee8d226b8ea1"
+        },
+        {
+          "path": "components/c7_T5025/compress2/endpoint_certificate.json",
+          "sha256": "9be793342fba665a66801afc3a906b6cd2db9bd7cabb24482b91b3e4268d9d3e"
+        },
+        {
+          "path": "components/c7_T5025/forest3.json.gz",
+          "sha256": "27302edbd58fac9ebf37d22f082713f48994c49dc992d11d72ea93ca211269e3"
+        },
+        {
+          "path": "components/c7_T5025/compress2/endpoint_input.json",
+          "sha256": "c9a0b6beb9f9a2bcdeebf3b34339860b3c849191c7be26e793722c7ccf3ef41e"
+        }
+      ],
+      "components_present_in_archive": true,
+      "replay_command": "python3 -I -B verify_branch_cert.py certificates/c7_T5025_branch.json",
+      "replay_expected_exit_code": 0,
+      "replay_requires": "All components are included under components/.",
+      "deposit": {
+        "bibliography_key": "ancillary-deposit",
+        "url": "https://github.com/spicysharkco/ordered-factorization-profiles/tree/v1.6/paper/anc/components"
+      }
+    }
+  ],
+  "supporting_documents": [
+    "chain_table_v16.pdf",
+    "full_manuscript_v16.pdf"
+  ],
+  "supporting_document_hashes": "SHA256SUMS",
+  "replay_scope": {
+    "default_command": "python3 -I -B replay.py",
+    "default_check": "Artifact integrity and transcription only.",
+    "exact_upper_witness_command": "python3 -I -B code/verify_finite_witnesses.py",
+    "exact_upper_witness_depths": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "exact_upper_witness_expected_results": "witness_verification.json",
+    "mathematical_certificate_commands": "README.md"
+  },
+  "scope": "File identities for the ancillary material, including all 21 branch components. See the individual commands and evidence status for the scope of each verification."
+}

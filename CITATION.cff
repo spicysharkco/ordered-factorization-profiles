@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these results or certificates."
+title: "Collisions in Ordered-Factorization Profiles"
+authors:
+  - given-names: "Spicy"
+    family-names: "Shark"
+version: "1.6"
+date-released: 2026-12-17
+repository-code: "https://github.com/spicysharkco/ordered-factorization-profiles"
+preferred-citation:
+  type: unpublished
+  authors:
+    - given-names: "Spicy"
+      family-names: "Shark"
+  title: "Collisions in Ordered-Factorization Profiles"
+  year: 2026
+  version: "1.6"
+  url: "https://github.com/spicysharkco/ordered-factorization-profiles/releases/tag/v1.6"
