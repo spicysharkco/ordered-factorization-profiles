@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="590" viewBox="0 0 1060 590" role="img" aria-labelledby="title desc">
+  <title id="title">Least weight of a collision at each depth</title>
+  <desc id="desc">The horizontal axis is logarithmic. The first five thresholds are exact. At depths 6 to 8 the known lower and upper bounds differ. Depth 1: 4. Depth 2: 11. Depth 3: 39. Depth 4: 121. Depth 5: 790. Depth 6: 2251 to 3509. Depth 7: 5026 to 20060. Depth 8: 5026 to 163751.</desc>
+  <rect width="1060" height="590" rx="18" fill="#101419"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="42" y="57" fill="#b6c1cb" font-size="22" font-weight="600" text-anchor="start">Depth</text>
+    <text x="158" y="57" fill="#faf7ee" font-size="22" font-weight="600" text-anchor="start">Least weight</text>
+    <text x="350" y="57" fill="#b6c1cb" font-size="20" font-weight="400" text-anchor="start">log scale</text>
+    <circle cx="608" cy="50" r="8" fill="#ff8845"/>
+    <text x="628" y="57" fill="#faf7ee" font-size="21" font-weight="500" text-anchor="start">Exact</text>
+    <path d="M751 50 L805 50" stroke="#67d9cf" stroke-width="5"/>
+    <path d="M751 40 L751 60" stroke="#67d9cf" stroke-width="3"/>
+    <path d="M805 40 L805 60" stroke="#67d9cf" stroke-width="3"/>
+    <text x="823" y="57" fill="#faf7ee" font-size="21" font-weight="500" text-anchor="start">Known range</text>
+    <path d="M40 88 L1018 88" stroke="#35404a" stroke-width="1"/>
+    <path d="M143 104 L143 509" stroke="#35404a" stroke-width="1.4" stroke-dasharray="3 5"/>
+    <text x="143" y="551" fill="#b6c1cb" font-size="18" font-weight="500" text-anchor="middle" font-family="Menlo, Consolas, monospace">1</text>
+    <path d="M267 104 L267 509" stroke="#35404a" stroke-width="1.4" stroke-dasharray="3 5"/>
+    <text x="267" y="551" fill="#b6c1cb" font-size="18" font-weight="500" text-anchor="middle" font-family="Menlo, Consolas, monospace">10</text>
+    <path d="M391 104 L391 509" stroke="#35404a" stroke-width="1.4" stroke-dasharray="3 5"/>
+    <text x="391" y="551" fill="#b6c1cb" font-size="18" font-weight="500" text-anchor="middle" font-family="Menlo, Consolas, monospace">100</text>
+    <path d="M515 104 L515 509" stroke="#35404a" stroke-width="1.4" stroke-dasharray="3 5"/>
+    <text x="515" y="551" fill="#b6c1cb" font-size="18" font-weight="500" text-anchor="middle" font-family="Menlo, Consolas, monospace">1,000</text>
+    <path d="M639 104 L639 509" stroke="#35404a" stroke-width="1.4" stroke-dasharray="3 5"/>
+    <text x="639" y="551" fill="#b6c1cb" font-size="18" font-weight="500" text-anchor="middle" font-family="Menlo, Consolas, monospace">10,000</text>
+    <path d="M763 104 L763 509" stroke="#35404a" stroke-width="1.4" stroke-dasharray="3 5"/>
+    <text x="763" y="551" fill="#b6c1cb" font-size="18" font-weight="500" text-anchor="middle" font-family="Menlo, Consolas, monospace">100,000</text>
+    <text x="72" y="142" fill="#faf7ee" font-size="23" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">1</text>
+    <circle cx="218" cy="134" r="9" fill="#ff8845"/>
+    <text x="239" y="142" fill="#faf7ee" font-size="22" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">4</text>
+    <text x="72" y="193" fill="#faf7ee" font-size="23" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">2</text>
+    <circle cx="272" cy="185" r="9" fill="#ff8845"/>
+    <text x="293" y="193" fill="#faf7ee" font-size="22" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">11</text>
+    <text x="72" y="244" fill="#faf7ee" font-size="23" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">3</text>
+    <circle cx="340" cy="236" r="9" fill="#ff8845"/>
+    <text x="361" y="244" fill="#faf7ee" font-size="22" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">39</text>
+    <text x="72" y="295" fill="#faf7ee" font-size="23" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">4</text>
+    <circle cx="401" cy="287" r="9" fill="#ff8845"/>
+    <text x="422" y="295" fill="#faf7ee" font-size="22" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">121</text>
+    <text x="72" y="346" fill="#faf7ee" font-size="23" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">5</text>
+    <circle cx="502" cy="338" r="9" fill="#ff8845"/>
+    <text x="523" y="346" fill="#faf7ee" font-size="22" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">790</text>
+    <text x="72" y="397" fill="#faf7ee" font-size="23" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">6</text>
+    <path d="M559 389 L583 389" stroke="#67d9cf" stroke-width="5"/>
+    <path d="M559 378 L559 400" stroke="#67d9cf" stroke-width="3.5"/>
+    <path d="M583 378 L583 400" stroke="#67d9cf" stroke-width="3.5"/>
+    <text x="543" y="397" fill="#faf7ee" font-size="21" font-weight="600" text-anchor="end" font-family="Menlo, Consolas, monospace">2,251</text>
+    <text x="599" y="397" fill="#faf7ee" font-size="21" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">3,509</text>
+    <text x="72" y="448" fill="#faf7ee" font-size="23" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">7</text>
+    <path d="M602 440 L676 440" stroke="#67d9cf" stroke-width="5"/>
+    <path d="M602 429 L602 451" stroke="#67d9cf" stroke-width="3.5"/>
+    <path d="M676 429 L676 451" stroke="#67d9cf" stroke-width="3.5"/>
+    <text x="586" y="448" fill="#faf7ee" font-size="21" font-weight="600" text-anchor="end" font-family="Menlo, Consolas, monospace">5,026</text>
+    <text x="692" y="448" fill="#faf7ee" font-size="21" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">20,060</text>
+    <text x="72" y="499" fill="#faf7ee" font-size="23" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">8</text>
+    <path d="M602 491 L790 491" stroke="#67d9cf" stroke-width="5"/>
+    <path d="M602 480 L602 502" stroke="#67d9cf" stroke-width="3.5"/>
+    <path d="M790 480 L790 502" stroke="#67d9cf" stroke-width="3.5"/>
+    <text x="586" y="499" fill="#faf7ee" font-size="21" font-weight="600" text-anchor="end" font-family="Menlo, Consolas, monospace">5,026</text>
+    <text x="806" y="499" fill="#faf7ee" font-size="21" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">163,751</text>
+    <path d="M143 509 L1016 509" stroke="#536271" stroke-width="1.3"/>
+  </g>
+</svg>

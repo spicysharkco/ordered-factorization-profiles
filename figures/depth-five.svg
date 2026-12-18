@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="304" viewBox="0 0 1060 304" role="img" aria-labelledby="title desc">
+  <title id="title">The first collision at depth five</title>
+  <desc id="desc">The two patterns each have 17 exponents summing to 790. Each bar is one exponent. From left to right, pattern A is 4, 6, 6, 8, 9, 9, 18, 20, 25, 33, 47, 47, 59, 61, 65, 167, 206. Pattern B is 181, 152, 132, 54, 53, 48, 31, 30, 24, 22, 19, 11, 11, 7, 5, 5, 5.</desc>
+  <rect width="1060" height="304" rx="18" fill="#101419"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <path d="M39 57 l7 -16 h6 l-7 16Z" fill="#ff8845"/>
+    <path d="M49 57 l7 -16 h6 l-7 16Z" fill="#ff8845"/>
+    <path d="M59 57 l7 -16 h6 l-7 16Z" fill="#ff8845"/>
+    <text x="86" y="56" fill="#b6c1cb" font-size="19" font-weight="700" text-anchor="start" font-family="Menlo, Consolas, monospace" letter-spacing="2">DEPTH FIVE</text>
+    <text x="36" y="145" fill="#faf7ee" font-size="78" font-weight="700" text-anchor="start" letter-spacing="-3.7">C(5)</text>
+    <text x="191" y="142" fill="#b6c1cb" font-size="56" font-weight="400" text-anchor="start">=</text>
+    <text x="237" y="145" fill="#ff8845" font-size="83" font-weight="700" text-anchor="start" letter-spacing="-3.5">790</text>
+    <text x="40" y="207" fill="#faf7ee" font-size="26" font-weight="500" text-anchor="start">17 exponents per pattern</text>
+    <text x="40" y="247" fill="#faf7ee" font-size="26" font-weight="500" text-anchor="start">Five matching counts</text>
+    <path d="M413 35 L413 269" stroke="#35404a" stroke-width="1"/>
+    <path d="M451 53 L1021 53" stroke="#35404a" stroke-width="1" stroke-dasharray="3 6"/>
+    <path d="M451 98 L1021 98" stroke="#35404a" stroke-width="1" stroke-dasharray="3 6"/>
+    <path d="M451 143 L1021 143" stroke="#35404a" stroke-width="1" stroke-dasharray="3 6"/>
+    <path d="M451 188 L1021 188" stroke="#35404a" stroke-width="1" stroke-dasharray="3 6"/>
+    <g fill="#ff8845" transform="translate(720 233) scale(-16.6 -0.9)">
+      <rect x="-0.39" y="0" width="0.78" height="206"/>
+      <rect x="0.61" y="0" width="0.78" height="167"/>
+      <rect x="1.61" y="0" width="0.78" height="65"/>
+      <rect x="2.61" y="0" width="0.78" height="61"/>
+      <rect x="3.61" y="0" width="0.78" height="59"/>
+      <rect x="4.61" y="0" width="0.78" height="47"/>
+      <rect x="5.61" y="0" width="0.78" height="47"/>
+      <rect x="6.61" y="0" width="0.78" height="33"/>
+      <rect x="7.61" y="0" width="0.78" height="25"/>
+      <rect x="8.61" y="0" width="0.78" height="20"/>
+      <rect x="9.61" y="0" width="0.78" height="18"/>
+      <rect x="10.61" y="0" width="0.78" height="9"/>
+      <rect x="11.61" y="0" width="0.78" height="9"/>
+      <rect x="12.61" y="0" width="0.78" height="8"/>
+      <rect x="13.61" y="0" width="0.78" height="6"/>
+      <rect x="14.61" y="0" width="0.78" height="6"/>
+      <rect x="15.61" y="0" width="0.78" height="4"/>
+    </g>
+    <path d="M451 233.5 L1021 233.5" stroke="#536271" stroke-width="1.2"/>
+    <text x="714" y="38" fill="#ff8845" font-size="18" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">206</text>
+    <text x="592" y="271" fill="#ff8845" font-size="23" font-weight="600" text-anchor="middle">Pattern A</text>
+    <g fill="#67d9cf" transform="translate(752 233) scale(16.6 -0.9)">
+      <rect x="-0.39" y="0" width="0.78" height="181"/>
+      <rect x="0.61" y="0" width="0.78" height="152"/>
+      <rect x="1.61" y="0" width="0.78" height="132"/>
+      <rect x="2.61" y="0" width="0.78" height="54"/>
+      <rect x="3.61" y="0" width="0.78" height="53"/>
+      <rect x="4.61" y="0" width="0.78" height="48"/>
+      <rect x="5.61" y="0" width="0.78" height="31"/>
+      <rect x="6.61" y="0" width="0.78" height="30"/>
+      <rect x="7.61" y="0" width="0.78" height="24"/>
+      <rect x="8.61" y="0" width="0.78" height="22"/>
+      <rect x="9.61" y="0" width="0.78" height="19"/>
+      <rect x="10.61" y="0" width="0.78" height="11"/>
+      <rect x="11.61" y="0" width="0.78" height="11"/>
+      <rect x="12.61" y="0" width="0.78" height="7"/>
+      <rect x="13.61" y="0" width="0.78" height="5"/>
+      <rect x="14.61" y="0" width="0.78" height="5"/>
+      <rect x="15.61" y="0" width="0.78" height="5"/>
+    </g>
+    <path d="M451 233.5 L1021 233.5" stroke="#536271" stroke-width="1.2"/>
+    <text x="758" y="60" fill="#67d9cf" font-size="18" font-weight="700" text-anchor="middle" font-family="Menlo, Consolas, monospace">181</text>
+    <text x="880" y="271" fill="#67d9cf" font-size="23" font-weight="600" text-anchor="middle">Pattern B</text>
+  </g>
+</svg>
