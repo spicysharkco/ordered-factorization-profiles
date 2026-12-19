@@ -4,51 +4,51 @@
 
 [Read the paper · 22 pages](paper.pdf) · [Full proofs and appendices · 58 pages](paper/anc/full_manuscript_v16.pdf) · [Download code and certificates](https://github.com/spicysharkco/ordered-factorization-profiles/archive/refs/tags/v1.6.zip)
 
-**Can you reconstruct a number’s prime exponents just by counting the ways to factor it?**
+**How many ways can you make 12 by multiplying two whole numbers greater than 1?**
 
-Suppose an integer has 17 distinct prime factors, with 790 occurrences in total. Can you work out the 17 exponents in sorted order? Your clues are the numbers of ways to write the integer as an ordered product of two factors, three factors, and so on.
+**2 × 6 &nbsp; · &nbsp; 6 × 2 &nbsp; · &nbsp; 3 × 4 &nbsp; · &nbsp; 4 × 3**
 
-The full sequence of counts determines the exponents. If you stop after any fixed number of counts, however, some patterns become indistinguishable. We ask how small such a pair can be.
+That’s **four** ways if order matters. With three numbers, you get **three** ways by putting the 3 first, second or last in 2 × 2 × 3. Four numbers won’t work because even 2 × 2 × 2 × 2 is already 16.
+
+Now hide the 12. If all you knew were those counts, could you tell which number we started with?
+
+**18 gives exactly the same counts.** To see why, break both numbers down into primes.
+
+**12 = 2 × 2 × 3** &nbsp; and &nbsp; **18 = 2 × 3 × 3**
+
+In both numbers, one prime appears twice and another appears once. Swap the roles of 2 and 3 and every way to make 12 becomes a way to make 18. The full list of counts always reveals the pattern of repeats, even when it can’t tell you the number.
+
+**What if you only get the first few counts?**
 
 [![Each bar is one prime exponent. The two patterns each have 17 exponents summing to 790. Their largest exponents are 206 and 181.](figures/depth-five.svg)](paper/anc/certificates/c5_upper_witness_790.json)
 
-Each bar represents one exponent. The two patterns share **no exponent**, yet their first five counts agree. Even the **76-digit** fifth count is identical. The sixth count separates them.
+Each bar shows how many times one prime appears. No orange bar is the same height as any teal bar. Yet the two patterns agree on the first five counts, down to the last digit of the **76-digit** fifth count. The sixth count finally tells them apart.
 
-[Abstract](#abstract) · [Background](#background) · [See the two lists](#the-790-example) · [Explore the bounds](#how-large-must-a-collision-be) · [Run the checks](#verify-the-finite-results)
+We wanted to know how small a pair like this could be. Both lists add up to **790**. The paper shows that no smaller total works for two different lists of equal length and equal sum that match all five counts.
 
-## Abstract
-
-For an integer $n\ge 2$, let $a_r(n)$ count the ordered factorizations of $n$ into exactly $r$ factors greater than one. We study how much of the multiset of prime exponents can be recovered from $a_1,\ldots,a_m$ when its length and sum are known. Let $C(m)$ be the smallest common sum for which two distinct multisets of equal length give the same first $m$ counts.
-
-We show that such collisions exist at every depth and that, for all sufficiently large $m$,
-
-$$
-\frac{m^3}{5} \lt C(m) \le \exp(2m+O(\sqrt m)).
-$$
-
-The proof of the cubic lower bound combines constraints on prime divisibility with a weighted sum of logarithms. The first five thresholds are exactly 4, 11, 39, 121 and 790. We also give certified bounds at depths six through eight. Whether $C(m)$ grows faster than every constant multiple of $m^3$ remains open in this work.
+[Background](#background) · [A small example](#a-small-example) · [Abstract](#abstract) · [See the two lists](#the-790-example) · [Explore the bounds](#how-large-must-a-collision-be) · [Run the checks](#verify-the-finite-results)
 
 ## Background
 
-Start with **12**. In an ordered factorization, every factor is greater than one and changing the order can give a new factorization.
+An *ordered factorization* writes a number as a product of whole numbers greater than 1, with different orders counted separately. Here’s the full comparison for 12 and 18.
 
-| Number of factors | Ways to write 12 | Count |
-|---:|---|---:|
-| 1 | 12 | 1 |
-| 2 | 2 × 6, 3 × 4, 4 × 3, 6 × 2 | 4 |
-| 3 | 2 × 2 × 3, 2 × 3 × 2, 3 × 2 × 2 | 3 |
-| 4 or more | None | 0 |
+| Factors | Ways to make 12 | Ways to make 18 | Count for each |
+|---:|---|---|---:|
+| 1 | 12 | 18 | 1 |
+| 2 | 2 × 6, 3 × 4, 4 × 3, 6 × 2 | 2 × 9, 3 × 6, 6 × 3, 9 × 2 | 4 |
+| 3 | 2 × 2 × 3, 2 × 3 × 2, 3 × 2 × 2 | 2 × 3 × 3, 3 × 2 × 3, 3 × 3 × 2 | 3 |
+| 4 or more | None | None | 0 |
 
-The sequence **(1, 4, 3, 0, …)** is the *ordered-factorization profile* of 12. It is also the profile of 18. Since $12=2^2\cdot3$ and $18=2\cdot3^2$, swapping the roles of 2 and 3 pairs up their factorizations one for one. Both integers have the same **exponent pattern** $(1,2)$.
+Read down the last column. The sequence **(1, 4, 3, 0, …)** is the *ordered-factorization profile* of both numbers. Write $12=2^2\cdot3^1$ and $18=2^1\cdot3^2$. Sort the exponents from smallest to largest and you get the same *exponent pattern* **(1, 2)** in both cases.
 
-The counts lose the identities of the primes. What survives is the full list of exponents, including repeats. [Appendix L of the full manuscript](paper/anc/full_manuscript_v16.pdf) gives the proof and a useful special case. If you know there are at most three distinct primes and know the total number of prime factors counting repeats, the first three counts suffice.
+How many counts are enough? [Appendix L of the full manuscript](paper/anc/full_manuscript_v16.pdf) gives a useful example. If there are at most three distinct primes and you know the total number of prime factors counting repeats, the first three counts suffice.
 
-The harder question is what happens when we stop counting early. Can two **different** patterns still fit the observations, even when we know their length and sum?
+Without a limit on the number of distinct primes, no fixed number of counts works for every integer. We ask how small two different patterns can be and still match the first few counts, even when we know their length and sum.
 
 <details>
 <summary>Where the question came from · divisor counts and infinite products</summary>
 
-The project began with an infinite product containing one term $1-z^2/(ab)^2$ for each ordered pair of integers $a,b\ge 2$. At $z=12$, exactly four terms vanish, one for each pair in the table. The multiplicity of that zero is the two-factor count. Using triples instead gives the three-factor count.
+The project began with an infinite product containing one term $1-z^2/(ab)^2$ for each ordered pair of integers $a,b\ge 2$. At $z=12$, exactly four terms vanish, one for each pair in the 12 column. The multiplicity of that zero is the two-factor count. Using triples instead gives the three-factor count.
 
 The counting problem has a long history. [Egger and Steiner, equation (174)](https://arxiv.org/pdf/1104.1364#page=33) study a related product weighted by the divisor function. [Sprittulla](https://arxiv.org/abs/1610.04826) studies ordered factorizations with a fixed number of factors. Our question goes in the other direction. Starting from the counts, what can we deduce about the integer?
 
@@ -63,6 +63,18 @@ Consider $2^1\cdot3^5\cdot5^5$ and $2^2\cdot3^2\cdot5^7$. Both have three distin
 Both integers have 72 divisors because $(1+1)(5+1)(5+1)=(2+1)(2+1)(7+1)=72$. Each divisor determines the first factor of an ordered pair. Excluding 1 and the integer itself leaves **70 pairs** on each side. The triple counts differ by **27**.
 
 This is a *collision at depth two*. The first two counts agree even though the exponent patterns differ. The third count resolves the ambiguity between these two patterns.
+
+## Abstract
+
+For an integer $n\ge 2$, let $a_r(n)$ count the ordered factorizations of $n$ into exactly $r$ factors greater than one. We study how much of the multiset of prime exponents can be recovered from $a_1,\ldots,a_m$ when its length and sum are known. Let $C(m)$ be the smallest common sum for which two distinct multisets of equal length give the same first $m$ counts.
+
+We show that such collisions exist at every depth and that, for all sufficiently large $m$,
+
+$$
+\frac{m^3}{5} \lt C(m) \le \exp(2m+O(\sqrt m)).
+$$
+
+The proof of the cubic lower bound combines constraints on prime divisibility with a weighted sum of logarithms. The first five thresholds are exactly 4, 11, 39, 121 and 790. We also give certified bounds at depths six through eight. Whether $C(m)$ grows faster than every constant multiple of $m^3$ remains open in this work.
 
 ## The 790 example
 
